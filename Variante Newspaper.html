@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>giovedì — variante newspaper</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  body { background: #f1ebd9; }
+
+  /* Masthead */
+  .masthead {
+    border-bottom: 8px double var(--ink);
+    border-top: var(--rule-thick);
+    padding: 18px 24px 8px;
+    background: var(--bg);
+  }
+  .masthead__rail {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding-bottom: 8px;
+    border-bottom: var(--hairline);
+    margin-bottom: 12px;
+  }
+  .masthead__rail .left, .masthead__rail .right { display: flex; gap: 24px; }
+  .masthead h1 {
+    font-family: var(--f-display);
+    font-size: clamp(140px, 24vw, 380px);
+    line-height: 0.78;
+    text-align: center;
+    letter-spacing: -0.02em;
+    margin: 0;
+  }
+  .masthead h1 .accent { color: var(--accent); }
+  .masthead__sub {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding-top: 8px;
+    border-top: var(--hairline);
+    margin-top: 6px;
+  }
+  .masthead__sub em { font-style: italic; opacity: 0.7; }
+
+  /* Front page columns */
+  .front {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 0;
+    border-bottom: var(--rule-thick);
+  }
+  .col {
+    padding: 28px 24px;
+    border-right: var(--rule);
+    background: var(--bg);
+  }
+  .col:last-child { border-right: none; }
+
+  /* Hero column (middle) */
+  .col--hero {
+    background: var(--bg);
+    padding: 0;
+  }
+  .col--hero .lead-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: url('assets/photos/live-1.jpg') center 35% / cover;
+    filter: grayscale(1) contrast(1.15);
+    border-bottom: var(--rule);
+    position: relative;
+  }
+  .col--hero .lead-img::after {
+    content: 'FOTO 01 — LIVE @ MONK ROMA — 15.03.26 — © L. ROMANO';
+    position: absolute;
+    bottom: 8px; left: 12px;
+    font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    background: var(--bone); padding: 4px 8px;
+  }
+  .col--hero .lead-content {
+    padding: 32px 32px 24px;
+    text-align: center;
+  }
+  .col--hero .kicker {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .col--hero h2 {
+    font-family: var(--f-display);
+    font-size: clamp(56px, 8vw, 120px);
+    line-height: 0.85;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  .col--hero h2 .accent { color: var(--accent); }
+  .col--hero .lede {
+    font-family: var(--f-display);
+    font-size: 26px;
+    line-height: 1.05;
+    text-transform: none;
+    letter-spacing: 0;
+    margin: 16px auto 24px;
+    max-width: 50ch;
+    font-weight: 400;
+    color: var(--ink-2);
+  }
+  .col--hero .byline {
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--muted);
+    border-top: var(--hairline); border-bottom: var(--hairline);
+    padding: 10px 0;
+    margin: 0 auto 24px;
+    max-width: 50ch;
+  }
+  .col--hero .body-text {
+    text-align: left;
+    column-count: 2;
+    column-gap: 32px;
+    column-rule: 1px solid var(--hairline);
+    font-size: 15px;
+    line-height: 1.55;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: justify;
+    hyphens: auto;
+  }
+  .col--hero .body-text p { margin-bottom: 12px; }
+  .col--hero .body-text p:first-child::first-letter {
+    font-family: var(--f-display);
+    font-size: 64px;
+    float: left;
+    line-height: 0.85;
+    padding: 4px 8px 0 0;
+    color: var(--accent);
+  }
+  .col--hero .body-text strong { background: var(--accent); color: var(--bone); padding: 0 4px; font-weight: 400; }
+  .col--hero .more {
+    text-align: center;
+    padding: 24px 0;
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+    border-top: var(--hairline);
+    margin-top: 16px;
+  }
+
+  /* Side columns */
+  .col--side h3 {
+    font-family: var(--f-display);
+    font-size: 28px;
+    text-transform: uppercase;
+    line-height: 0.9;
+    margin-bottom: 4px;
+  }
+  .col--side .label {
+    font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+  }
+  .col--side p { font-size: 14px; line-height: 1.5; margin-bottom: 12px; }
+  .col--side .news-item {
+    padding: 16px 0;
+    border-bottom: var(--hairline);
+  }
+  .col--side .news-item:last-child { border-bottom: none; }
+  .col--side .news-item .ts {
+    font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  /* Date stamp */
+  .date-stamp {
+    background: var(--ink); color: var(--bone);
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  .date-stamp .label { color: var(--bone); border-color: rgba(255,255,255,0.3); }
+  .date-stamp .day-big {
+    font-family: var(--f-display);
+    font-size: 80px;
+    line-height: 0.85;
+    color: var(--accent);
+  }
+  .date-stamp .day-big small { display: block; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.16em; color: var(--bone); margin-top: 4px; }
+  .date-stamp .city {
+    font-family: var(--f-display); font-size: 36px; line-height: 0.9; text-transform: uppercase; margin-top: 8px;
+  }
+  .date-stamp .venue { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.12em; margin-top: 6px; opacity: 0.7; }
+  .date-stamp .pill {
+    display: inline-block; margin-top: 10px;
+    background: var(--accent); color: var(--bone);
+    font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 4px 8px;
+  }
+
+  /* Ad blocks */
+  .ad-block {
+    border: 2px solid var(--ink);
+    padding: 14px;
+    margin-top: 16px;
+    background: var(--bone-2);
+  }
+  .ad-block .marker {
+    font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .ad-block h4 { font-family: var(--f-display); font-size: 28px; line-height: 0.9; text-transform: uppercase; margin-bottom: 4px; }
+  .ad-block p { font-size: 12px; line-height: 1.4; }
+  .ad-block a {
+    display: inline-block; margin-top: 10px;
+    background: var(--accent); color: var(--bone);
+    font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 6px 10px;
+  }
+
+  /* Lower newsprint - tour table */
+  .pages-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: var(--rule);
+  }
+  .page-section {
+    padding: 32px 24px;
+    border-right: var(--rule);
+    background: var(--bg);
+  }
+  .page-section:last-child { border-right: none; }
+  .page-section h2 {
+    font-family: var(--f-display);
+    font-size: 56px;
+    line-height: 0.85;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    border-bottom: 4px solid var(--ink);
+    padding-bottom: 12px;
+  }
+  .page-section h2 small {
+    display: block; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--accent);
+    margin-bottom: 6px;
+  }
+  .listing { font-family: var(--f-mono); font-size: 13px; }
+  .listing .row {
+    display: grid;
+    grid-template-columns: 70px 1fr auto;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px dashed rgba(0,0,0,0.2);
+    text-decoration: none; color: inherit;
+    transition: padding-left 0.15s, color 0.15s;
+  }
+  .listing .row:hover { padding-left: 10px; color: var(--accent); }
+  .listing .row .d { font-family: var(--f-display); font-size: 24px; letter-spacing: 0; }
+  .listing .row .c { font-family: var(--f-display); font-size: 20px; text-transform: uppercase; letter-spacing: 0; }
+  .listing .row .s { font-size: 10px; letter-spacing: 0.14em; }
+  .listing .row .s.sold { color: var(--accent); font-weight: 600; }
+
+  /* Quotes section */
+  .quotes-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: var(--rule);
+    background: var(--ink);
+    color: var(--bone);
+  }
+  .quote-cell {
+    padding: 40px 28px;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  .quote-cell:last-child { border-right: none; }
+  .quote-cell .src { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+  .quote-cell blockquote { font-family: var(--f-display); font-size: 32px; line-height: 0.95; text-transform: uppercase; }
+  .quote-cell blockquote::before { content: '«'; color: var(--accent); }
+  .quote-cell blockquote::after { content: '»'; color: var(--accent); }
+  .quote-cell .dt { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.12em; color: rgba(239,233,220,0.5); margin-top: 16px; }
+
+  @media (max-width: 1100px) {
+    .front { grid-template-columns: 1fr; }
+    .col { border-right: none; border-bottom: var(--rule); }
+    .col--hero .body-text { column-count: 1; }
+    .masthead h1 { font-size: 88px; }
+    .pages-row { grid-template-columns: 1fr; }
+    .page-section { border-right: none; border-bottom: var(--rule); }
+    .quotes-row { grid-template-columns: 1fr; }
+    .quote-cell { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.15); }
+  }
+</style>
+</head>
+<body data-accent="red" data-screen-label="Home V3 — Newspaper">
+
+<nav class="nav">
+  <a href="index.html" class="nav__brand">giovedì</a>
+  <div class="nav__items">
+    <a href="index.html" class="is-active">Home</a>
+    <a href="Tour.html">Tour</a>
+    <a href="Merch.html">Merch</a>
+    <a href="Dicono di noi.html">Dicono di noi</a>
+    <a href="Riferimenti.html">Riferimenti</a>
+  </div>
+</nav>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead__rail">
+    <div class="left">
+      <span>★ Anno V</span>
+      <span>★ N. 142</span>
+      <span>Roma</span>
+    </div>
+    <div class="right">
+      <span>Giovedì 14 Maggio 2026</span>
+      <span style="color: var(--accent);">● Live</span>
+    </div>
+  </div>
+  <h1>giove<span class="accent">dì</span></h1>
+  <div class="masthead__sub">
+    <em>"Sito di mercoledì, online di giovedì."</em>
+    <span>giovedi.band ▸ €0,00 ▸ aperiodico irregolare</span>
+  </div>
+</header>
+
+<!-- FRONT PAGE -->
+<section class="front">
+
+  <!-- LEFT COLUMN -->
+  <aside class="col col--side">
+    <div class="date-stamp">
+      <div class="label" style="color: var(--bone); border-color: rgba(255,255,255,0.4); margin-bottom: 8px;">Prossima data</div>
+      <div class="day-big">26.06<small>VEN — H.22</small></div>
+      <div class="city">Roma</div>
+      <div class="venue">Monk Club — Via Mirri 35</div>
+      <span class="pill">★ Sold out — lista d'attesa</span>
+    </div>
+
+    <h3 style="margin-bottom: 16px;">Ultim'ora</h3>
+
+    <div class="news-item">
+      <div class="ts">14.05 ▸ 08:30</div>
+      <strong style="font-family: var(--f-display); font-size: 22px; line-height: 0.95; text-transform: uppercase; display: block; margin-bottom: 4px;">Esce "Ce la Florida"</strong>
+      <p>Quarto singolo, video girato sotto i tetti di Trastevere. Su tutte le piattaforme da stamattina.</p>
+    </div>
+    <div class="news-item">
+      <div class="ts">12.05 ▸ 19:00</div>
+      <strong style="font-family: var(--f-display); font-size: 22px; line-height: 0.95; text-transform: uppercase; display: block; margin-bottom: 4px;">Sold out Cagliari</strong>
+      <p>Esauriti i biglietti per la data di Cagliari, 12 agosto, festival Maremoto.</p>
+    </div>
+    <div class="news-item">
+      <div class="ts">08.05 ▸ 10:15</div>
+      <strong style="font-family: var(--f-display); font-size: 22px; line-height: 0.95; text-transform: uppercase; display: block; margin-bottom: 4px;">Drop merch estate</strong>
+      <p>Online le nuove t-shirt tour. Tiratura limitata, taglie XS-XL.</p>
+    </div>
+
+    <div class="ad-block">
+      <div class="marker">★ Sponsored ★</div>
+      <h4>Florida<br/>Studio</h4>
+      <p>Sala prove e registrazione a Trastevere. La nostra seconda casa. Aperto tutti i giorni, anche giovedì.</p>
+      <a href="#">florida.studio →</a>
+    </div>
+  </aside>
+
+  <!-- HERO COLUMN -->
+  <article class="col col--hero">
+    <div class="lead-img"></div>
+    <div class="lead-content">
+      <div class="kicker">★ Cronaca rock — Roma ★</div>
+      <h2>Fuori il 4°<br/>singolo: <span class="accent">Ce la Florida</span></h2>
+      <p class="lede">Cinque ragazzi, due chitarre, una batteria. La storia del singolo registrato in due notti sotto il furgone parcheggiato, tra una pizza e un litigio.</p>
+      <div class="byline">DI A. BIANCHI — FOTO L. ROMANO — ROMA, 14 MAGGIO 2026</div>
+      <div class="body-text">
+        <p>Sono le tre di notte, è giovedì (di nuovo, sempre), e dal Florida — il piccolo club di Trastevere dove la band ha registrato la sua prima EP — esce un riff di chitarra che sa di garage anni Duemila e di vino bianco fermo. Si chiama "Ce la Florida" ed è il quarto singolo della band romana, fuori da stamattina su tutte le piattaforme.</p>
+        <p>«L'abbiamo scritto in tre giorni, registrato in due notti, e adesso vorremmo solo che la sentiste forte», raccontano Riccardo (voce) e Lorenzo (chitarra). <strong>Il singolo anticipa il tour estivo</strong> da quattordici date, tre delle quali già sold out.</p>
+        <p>L'estetica del progetto è coerente con quanto la band ha mostrato finora: <strong>poster in serigrafia</strong> attaccati sulle mura di Trastevere, foto in pellicola, t-shirt fatte in cento copie e poi basta. «Quando finisce, finisce. Non vogliamo ristampare niente: ci piace l'idea che ci sia un giovedì, e un solo giovedì, per ogni cosa».</p>
+        <p>I primi singoli — "Trastevere", "Più di te", "Roma sud" — hanno accumulato in due anni oltre quattro milioni di stream su Spotify e una copertina su Rumore. La band suona venerdì a Roma, giovedì a Milano, e poi giù fino a settembre.</p>
+      </div>
+      <div class="more">
+        ▸ Continua a leggere su <span style="color: var(--accent);">Dicono di noi</span> &nbsp;▸&nbsp; <a href="Tour.html" style="text-decoration: underline; color: var(--accent);">Tour completo →</a>
+      </div>
+    </div>
+  </article>
+
+  <!-- RIGHT COLUMN -->
+  <aside class="col col--side">
+    <h3>Stasera in radio</h3>
+    <div class="label">Anche su</div>
+    <div class="news-item">
+      <strong style="font-family: var(--f-display); font-size: 22px; line-height: 0.95; text-transform: uppercase; display: block;">Rai Radio 2</strong>
+      <div class="ts">★ Indie con Carolina di Domenico ▸ h.21</div>
+    </div>
+    <div class="news-item">
+      <strong style="font-family: var(--f-display); font-size: 22px; line-height: 0.95; text-transform: uppercase; display: block;">Radio Capital</strong>
+      <div class="ts">★ Rock Show con Linus ▸ h.22:30</div>
+    </div>
+    <div class="news-item">
+      <strong style="font-family: var(--f-display); font-size: 22px; line-height: 0.95; text-transform: uppercase; display: block;">Rai 3</strong>
+      <div class="ts">★ Stasera tutto è possibile ▸ ospiti — h.21:20</div>
+    </div>
+
+    <h3 style="margin-top: 28px;">Ascolta</h3>
+    <div class="label">In streaming</div>
+    <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; font-family: var(--f-mono); font-size: 13px;">
+      <li>★ <a href="#" style="text-decoration: underline;">Spotify</a> — 156k mensili</li>
+      <li>★ <a href="#" style="text-decoration: underline;">Apple Music</a></li>
+      <li>★ <a href="#" style="text-decoration: underline;">YouTube</a> — 11k iscritti</li>
+      <li>★ <a href="#" style="text-decoration: underline;">Bandcamp</a></li>
+    </ul>
+
+    <div class="ad-block">
+      <div class="marker">★ Necrologio ★</div>
+      <h4>RIP<br/>basso<br/>Fender '78</h4>
+      <p>Smarrito al Locomotiv di Bologna il 11.04.2026. Se l'hai visto, scrivi a <a href="#" style="text-decoration: underline;">filippo@giovedi.band</a>. Ricompensa: una cena.</p>
+    </div>
+  </aside>
+
+</section>
+
+<!-- ROW 2 -->
+<section class="pages-row">
+  <div class="page-section">
+    <h2><small>Pagina 02 ▸ Sport</small>Tour Estate.</h2>
+    <div class="listing">
+      <a href="#" class="row"><span class="d">26.06</span><span class="c">Roma — Monk</span><span class="s sold">★ Sold out</span></a>
+      <a href="#" class="row"><span class="d">02.07</span><span class="c">Milano — Magnolia</span><span class="s">Biglietti →</span></a>
+      <a href="#" class="row"><span class="d">10.07</span><span class="c">Bologna — Locomotiv</span><span class="s">Ultimi →</span></a>
+      <a href="#" class="row"><span class="d">17.07</span><span class="c">Napoli — Duel Beat</span><span class="s">Biglietti →</span></a>
+      <a href="#" class="row"><span class="d">23.07</span><span class="c">Bari — Demodè</span><span class="s">Biglietti →</span></a>
+      <a href="#" class="row"><span class="d">12.08</span><span class="c">Cagliari — Maremoto</span><span class="s sold">★ Sold out</span></a>
+      <a href="#" class="row"><span class="d">19.09</span><span class="c">Roma — Atlantico</span><span class="s sold">★ Sold out</span></a>
+    </div>
+    <a href="Tour.html" class="btn" style="margin-top: 20px;">Tutte le 14 date <span class="arrow">→</span></a>
+  </div>
+  <div class="page-section">
+    <h2><small>Pagina 03 ▸ Necrologi & avvisi</small>Annunci.</h2>
+    <div class="listing" style="margin-top: 8px;">
+      <div class="row" style="grid-template-columns: 1fr;">
+        <div>
+          <div class="c" style="color: var(--accent);">★ Vendesi</div>
+          <p style="font-family: var(--f-body); font-size: 13px; margin-top: 4px;">Pedaliera fuzz Big Muff '78 a chi ce la fa amare. Prezzo onesto. Tommaso 333 123 45 67.</p>
+        </div>
+      </div>
+      <div class="row" style="grid-template-columns: 1fr;">
+        <div>
+          <div class="c" style="color: var(--accent);">★ Cercasi</div>
+          <p style="font-family: var(--f-body); font-size: 13px; margin-top: 4px;">Persona seria con furgone Fiat Ducato disposta a fare il tour estivo con noi. Vitto, alloggio, gloria. <a href="mailto:management@giovedi.band" style="text-decoration: underline;">scrivi qui</a></p>
+        </div>
+      </div>
+      <div class="row" style="grid-template-columns: 1fr;">
+        <div>
+          <div class="c" style="color: var(--accent);">★ Drop merch</div>
+          <p style="font-family: var(--f-body); font-size: 13px; margin-top: 4px;">Online le t-shirt tour estate '26. 100 copie. <a href="Merch.html" style="text-decoration: underline;">vai allo shop</a></p>
+        </div>
+      </div>
+      <div class="row" style="grid-template-columns: 1fr;">
+        <div>
+          <div class="c" style="color: var(--accent);">★ Press kit</div>
+          <p style="font-family: var(--f-body); font-size: 13px; margin-top: 4px;">Per testate, blog, podcast: press kit completo in download. <a href="Riferimenti.html#downloads" style="text-decoration: underline;">scarica</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTES (back page) -->
+<section class="quotes-row">
+  <div class="quote-cell">
+    <div class="src">Rolling Stone Italia ▸ 02.05.26</div>
+    <blockquote>Una scossa elettrica al rock italiano: cinque ragazzi che suonano come se fosse il 2003 ma scrivono nel 2026.</blockquote>
+    <div class="dt">★★★★☆ — Recensione completa</div>
+  </div>
+  <div class="quote-cell">
+    <div class="src">Rumore ▸ 18.04.26 ▸ Copertina</div>
+    <blockquote>Il garage rock revival ha finalmente trovato la sua voce italiana. E parla romano.</blockquote>
+    <div class="dt">12 pagine — Cover story</div>
+  </div>
+  <div class="quote-cell">
+    <div class="src">Rockit ▸ 11.03.26</div>
+    <blockquote>Frizzanti, sfrontati, perfettamente fuori tempo massimo. La nuova band romana che non aspettavate.</blockquote>
+    <div class="dt">Intervista completa</div>
+  </div>
+</section>
+
+<section style="padding: 80px 24px; text-align: center; background: var(--bg); border-bottom: var(--rule);">
+  <div class="eyebrow center" style="justify-content: center;">Variante newspaper</div>
+  <h2 style="font-size: clamp(56px, 9vw, 140px); line-height: 0.85; margin: 16px 0 24px;">Sotto al giornale<br/>il sito è <span style="color: var(--accent);">lo stesso.</span></h2>
+  <div class="flex gap-2" style="justify-content: center;">
+    <a href="index.html" class="btn btn--accent">Variante 1 — Poster <span class="arrow">→</span></a>
+    <a href="Variante Manifesto.html" class="btn btn--outline">Variante 2 — Manifesto <span class="arrow">→</span></a>
+    <a href="Varianti Home.html" class="btn">Confronto a 3 <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer__brand">giovedì<small>Indie rock — Roma — dal 2022</small></div>
+  <div><h4>Sito</h4><ul><li><a href="index.html">Home</a></li><li><a href="Tour.html">Tour</a></li><li><a href="Merch.html">Merch</a></li><li><a href="Dicono di noi.html">Dicono di noi</a></li><li><a href="Riferimenti.html">Riferimenti</a></li></ul></div>
+  <div><h4>Ascolta</h4><ul><li><a href="#">Spotify</a></li><li><a href="#">Apple Music</a></li><li><a href="#">YouTube</a></li></ul></div>
+  <div><h4>Contatti</h4><ul><li><a href="#">booking@giovedi.band</a></li><li><a href="#">@giovedi.band</a></li></ul></div>
+  <div class="footer__bottom"><span>© 2026 giovedì</span><span>Variante Newspaper.</span></div>
+</footer>
+
+<script src="interactions.js"></script>
+
+</body>
+</html>

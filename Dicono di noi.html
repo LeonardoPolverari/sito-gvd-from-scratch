@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>giovedì — dicono di noi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  /* Hero — wheatpaste */
+  .press-hero {
+    position: relative;
+    background: var(--bone);
+    border-bottom: var(--rule);
+    overflow: hidden;
+  }
+  .press-hero__inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: stretch;
+    min-height: 60vh;
+  }
+  .press-hero__text {
+    padding: 64px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    position: relative;
+    z-index: 2;
+  }
+  .press-hero h1 {
+    font-size: clamp(80px, 14vw, 220px);
+    line-height: 0.82;
+  }
+  .press-hero h1 .underline {
+    background: var(--accent);
+    color: var(--bone);
+    padding: 0 6px;
+    display: inline-block;
+    transform: rotate(-1.5deg);
+  }
+  .press-hero p { font-size: 18px; max-width: 50ch; line-height: 1.5; }
+  .press-hero__photo {
+    background: url('assets/photos/florida-11.jpg') center 30% / cover;
+    position: relative;
+  }
+  .press-hero__photo::after {
+    content: 'POSTER 04 ▸ TRASTEVERE 03.26';
+    position: absolute;
+    bottom: 16px; left: 16px;
+    background: var(--ink); color: var(--bone);
+    font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 6px 10px;
+  }
+
+  /* Big quote feature */
+  .big-quote {
+    padding: 80px 24px;
+    background: var(--accent);
+    color: var(--bone);
+    border-bottom: var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+  .big-quote blockquote {
+    font-family: var(--f-display);
+    font-size: clamp(48px, 7vw, 120px);
+    line-height: 0.9;
+    text-transform: uppercase;
+    max-width: 1400px;
+    margin: 0 auto;
+    text-align: center;
+    letter-spacing: -0.005em;
+  }
+  .big-quote blockquote::before, .big-quote blockquote::after {
+    content: '«';
+    display: block;
+    font-size: 1.4em;
+    line-height: 0.5;
+    opacity: 0.5;
+  }
+  .big-quote blockquote::after { content: '»'; }
+  .big-quote cite {
+    display: block;
+    font-family: var(--f-mono);
+    font-size: 13px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: 32px;
+    text-align: center;
+    font-style: normal;
+  }
+
+  /* Filters */
+  .press-filters {
+    display: flex;
+    align-items: center;
+    border-bottom: var(--rule);
+    padding: 0 24px;
+    overflow-x: auto;
+    position: sticky;
+    top: 50px;
+    z-index: 20;
+    background: var(--bg);
+  }
+  .press-filters button {
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-right: var(--hairline);
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding: 16px 22px;
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .press-filters button:hover { background: var(--ink); color: var(--bone); }
+  .press-filters button.is-active { background: var(--accent); color: var(--bone); }
+
+  /* Press list */
+  .press-list { padding: 24px; }
+  .press-item {
+    display: grid;
+    grid-template-columns: 200px 1fr 160px;
+    align-items: stretch;
+    gap: 28px;
+    padding: 28px 12px;
+    border-bottom: var(--hairline);
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.15s, padding-left 0.2s;
+  }
+  .press-item:hover { background: var(--bone-2); padding-left: 28px; }
+  .press-item:hover .press-item__title { color: var(--accent); }
+  .press-item__date {
+    font-family: var(--f-display);
+    font-size: 56px;
+    line-height: 0.85;
+    text-transform: uppercase;
+  }
+  .press-item__date small {
+    display: block;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    margin-top: 4px;
+    color: var(--muted);
+  }
+  .press-item__body { display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+  .press-item__source {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .press-item__source .kind {
+    background: var(--ink); color: var(--bone);
+    padding: 3px 8px;
+    font-size: 9px;
+  }
+  .press-item__title {
+    font-family: var(--f-display);
+    font-size: clamp(28px, 3vw, 44px);
+    line-height: 0.95;
+    text-transform: uppercase;
+    transition: color 0.15s;
+  }
+  .press-item__excerpt { font-size: 14px; line-height: 1.5; max-width: 65ch; color: var(--muted); }
+  .press-item__cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .press-item__cta .arrow-big {
+    font-family: var(--f-display);
+    font-size: 56px;
+    line-height: 0.8;
+    color: var(--accent);
+  }
+
+  /* Radio / podcast */
+  .radio {
+    padding: 64px 24px;
+    background: var(--ink);
+    color: var(--bone);
+    border-bottom: var(--rule);
+  }
+  .radio h2 { font-size: clamp(56px, 9vw, 140px); margin-bottom: 32px; color: var(--bone); }
+  .radio__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .radio-card {
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: background 0.15s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .radio-card:hover { background: rgba(255,255,255,0.05); border-color: var(--accent); }
+  .radio-card__kind {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .radio-card__kind::before { content: '▶'; }
+  .radio-card__title { font-family: var(--f-display); font-size: 28px; line-height: 0.9; text-transform: uppercase; }
+  .radio-card__meta { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(239, 233, 220, 0.5); margin-top: auto; display: flex; justify-content: space-between; }
+
+  /* Stickers banner */
+  .stickers-banner {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    padding: 32px;
+    background: var(--bone-2);
+    border-bottom: var(--rule);
+    gap: 16px;
+    place-items: center;
+  }
+  .source-badge {
+    font-family: var(--f-display);
+    font-size: 32px;
+    line-height: 0.85;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-align: center;
+    opacity: 0.5;
+    transition: opacity 0.15s, color 0.15s;
+  }
+  .source-badge:hover { opacity: 1; color: var(--accent); }
+
+  /* Press kit CTA */
+  .kit {
+    padding: 80px 24px;
+    text-align: center;
+    border-bottom: var(--rule);
+  }
+  .kit h2 { font-size: clamp(64px, 11vw, 180px); line-height: 0.85; margin-bottom: 24px; }
+  .kit h2 .accent { color: var(--accent); }
+  .kit p { max-width: 56ch; margin: 0 auto 24px; font-size: 16px; }
+
+  @media (max-width: 900px) {
+    .press-hero__inner { grid-template-columns: 1fr; }
+    .press-hero__text { padding: 32px 20px; }
+    .press-hero__photo { min-height: 320px; }
+    .press-item { grid-template-columns: 100px 1fr; }
+    .press-item__cta { display: none; }
+    .press-item__date { font-size: 36px; }
+    .radio__grid { grid-template-columns: 1fr; }
+    .stickers-banner { grid-template-columns: 1fr 1fr 1fr; }
+  }
+</style>
+</head>
+<body data-accent="red" data-screen-label="Dicono di noi">
+
+<nav class="nav">
+  <a href="index.html" class="nav__brand">giovedì</a>
+  <div class="nav__items">
+    <a href="index.html">Home</a>
+    <a href="Tour.html">Tour</a>
+    <a href="Merch.html">Merch</a>
+    <a href="Dicono di noi.html" class="is-active">Dicono di noi</a>
+    <a href="Riferimenti.html">Riferimenti</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="press-hero">
+  <div class="press-hero__inner">
+    <div class="press-hero__text">
+      <div class="eyebrow">Rassegna stampa ▸ 2023 — 2026</div>
+      <h1>Dicono<br/>di <span class="underline">noi.</span></h1>
+      <p>Tutto quello che hanno scritto e detto su di noi, dal primo articolo su un blog romano del 2023 alle copertine di Rumore. Spoiler: a noi tutti questi giudizi piacciono. Anche quelli brutti.</p>
+      <div class="flex gap-1">
+        <span class="tag tag--solid">28 articoli</span>
+        <span class="tag">12 testate</span>
+        <span class="tag tag--accent">6 radio/podcast</span>
+      </div>
+    </div>
+    <div class="press-hero__photo"></div>
+  </div>
+</section>
+
+<!-- BIG QUOTE -->
+<section class="big-quote">
+  <blockquote>Il garage rock revival ha finalmente trovato la sua voce italiana. E parla romano.</blockquote>
+  <cite>— Rumore, copertina aprile 2026</cite>
+</section>
+
+<!-- TESTATE BADGE BAR -->
+<div class="stickers-banner">
+  <div class="source-badge">Rolling Stone</div>
+  <div class="source-badge">Rumore</div>
+  <div class="source-badge">Rockit</div>
+  <div class="source-badge">Billboard IT</div>
+  <div class="source-badge">Rockol</div>
+  <div class="source-badge">Esquire</div>
+</div>
+
+<!-- FILTERS -->
+<div class="press-filters" id="pressFilters">
+  <button class="is-active" data-kind="all">Tutti (12)</button>
+  <button data-kind="recensione">Recensioni</button>
+  <button data-kind="intervista">Interviste</button>
+  <button data-kind="copertina">Copertine</button>
+  <button data-kind="live">Live report</button>
+</div>
+
+<!-- LIST -->
+<div class="press-list" id="pressList">
+
+  <a href="#" class="press-item" data-kind="copertina">
+    <div class="press-item__date">04<small>APR 2026</small></div>
+    <div class="press-item__body">
+      <div class="press-item__source"><span class="kind">Copertina</span>Rumore — n.342</div>
+      <h3 class="press-item__title">"giovedì: il garage rock revival made in Trastevere"</h3>
+      <p class="press-item__excerpt">Cinque ragazzi di Roma con la testa nei 2000 e i piedi nel Tevere. Abbiamo passato due notti con loro al Florida tra prove, sigarette e una discussione filosofica sulla differenza tra The Strokes e The Libertines.</p>
+    </div>
+    <div class="press-item__cta">
+      <div class="arrow-big">→</div>
+      <span>Articolo completo</span>
+      <span class="muted">12 min lettura</span>
+    </div>
+  </a>
+
+  <a href="#" class="press-item" data-kind="recensione">
+    <div class="press-item__date">02<small>MAG 2026</small></div>
+    <div class="press-item__body">
+      <div class="press-item__source"><span class="kind">Recensione</span>Rolling Stone Italia</div>
+      <h3 class="press-item__title">"Ce la Florida: 4 stelle al singolo che riapre il dibattito sul rock italiano"</h3>
+      <p class="press-item__excerpt">Una scossa elettrica al rock italiano: cinque ragazzi di Roma che suonano come se fosse il 2003 ma scrivono nel 2026. La produzione è cruda, i testi affilati, e il ritornello ti rimane addosso per giorni come una macchia di vino.</p>
+    </div>
+    <div class="press-item__cta">
+      <div class="arrow-big">→</div>
+      <span>Articolo completo</span>
+      <span class="muted">★★★★☆</span>
+    </div>
+  </a>
+
+  <a href="#" class="press-item" data-kind="intervista">
+    <div class="press-item__date">18<small>APR 2026</small></div>
+    <div class="press-item__body">
+      <div class="press-item__source"><span class="kind">Intervista</span>Rockit</div>
+      <h3 class="press-item__title">"Non vogliamo essere i nuovi nessuno, vogliamo essere i primi giovedì"</h3>
+      <p class="press-item__excerpt">Frizzanti, sfrontati, perfettamente fuori tempo massimo. Li abbiamo intercettati al cinema America durante le riprese del videoclip di "Ce la Florida". Ne è uscita un'intervista più lunga del previsto.</p>
+    </div>
+    <div class="press-item__cta">
+      <div class="arrow-big">→</div>
+      <span>Articolo completo</span>
+      <span class="muted">25 min lettura</span>
+    </div>
+  </a>
+
+  <a href="#" class="press-item" data-kind="live">
+    <div class="press-item__date">15<small>MAR 2026</small></div>
+    <div class="press-item__body">
+      <div class="press-item__source"><span class="kind">Live</span>Esquire Italia</div>
+      <h3 class="press-item__title">"Largo Venue, Roma: il concerto che ha resuscitato il garage in Italia"</h3>
+      <p class="press-item__excerpt">Sold out con tre settimane d'anticipo, un encore di dodici minuti e mezza Roma fuori che provava a entrare. Cronaca della serata che ha trasformato giovedì da promessa a realtà.</p>
+    </div>
+    <div class="press-item__cta">
+      <div class="arrow-big">→</div>
+      <span>Articolo completo</span>
+      <span class="muted">8 min lettura</span>
+    </div>
+  </a>
+
+  <a href="#" class="press-item" data-kind="recensione">
+    <div class="press-item__date">22<small>FEB 2026</small></div>
+    <div class="press-item__body">
+      <div class="press-item__source"><span class="kind">Recensione</span>Billboard Italia</div>
+      <h3 class="press-item__title">"Più di te": il singolo che ha fatto innamorare anche le radio nazionali</h3>
+      <p class="press-item__excerpt">Quattro minuti e dodici secondi di chitarre che fanno male nel modo giusto. La voce di Riccardo ricorda il primo Albarn, ma è romana come la pizza a portafoglio. Già in heavy rotation su Radio Capital.</p>
+    </div>
+    <div class="press-item__cta">
+      <div class="arrow-big">→</div>
+      <span>Articolo completo</span>
+      <span class="muted">★★★★★</span>
+    </div>
+  </a>
+
+  <a href="#" class="press-item" data-kind="intervista">
+    <div class="press-item__date">28<small>GEN 2026</small></div>
+    <div class="press-item__body">
+      <div class="press-item__source"><span class="kind">Intervista</span>Vice Italia</div>
+      <h3 class="press-item__title">"Abbiamo chiesto ai giovedì cosa pensano dell'algoritmo. Hanno risposto suonando."</h3>
+      <p class="press-item__excerpt">A casa di Tommaso, batterista, davanti a tre birre Peroni e un piatto di amatriciana scaldata male. Si parla di Spotify, di Instagram, di TikTok, e di tutte le cose che fanno schifo all'industria musicale.</p>
+    </div>
+    <div class="press-item__cta">
+      <div class="arrow-big">→</div>
+      <span>Articolo completo</span>
+      <span class="muted">14 min lettura</span>
+    </div>
+  </a>
+
+  <a href="#" class="press-item" data-kind="recensione">
+    <div class="press-item__date">10<small>GEN 2026</small></div>
+    <div class="press-item__body">
+      <div class="press-item__source"><span class="kind">Recensione</span>Rockol</div>
+      <h3 class="press-item__title">"Sounds of 2026": giovedì entra nelle 10 band italiane da seguire quest'anno</h3>
+      <p class="press-item__excerpt">Nella lista annuale di Rockol, giovedì compare al numero 3. La motivazione: «Hanno l'energia di chi non ha nulla da perdere e tutto da provare. Anche dal vivo, soprattutto dal vivo».</p>
+    </div>
+    <div class="press-item__cta">
+      <div class="arrow-big">→</div>
+      <span>Articolo completo</span>
+      <span class="muted">5 min lettura</span>
+    </div>
+  </a>
+
+  <a href="#" class="press-item" data-kind="live">
+    <div class="press-item__date">02<small>DIC 2025</small></div>
+    <div class="press-item__body">
+      <div class="press-item__source"><span class="kind">Live</span>Il Manifesto</div>
+      <h3 class="press-item__title">"Il garage rock italiano si nasconde a Trastevere e si chiama giovedì"</h3>
+      <p class="press-item__excerpt">Reportage da Florida, il piccolo club di Trastevere dove giovedì ha registrato la prima EP. Tra bottiglie vuote, copertine di vinili anni '70 e una bandiera dell'Albania dietro al palco, si fa la nuova musica italiana.</p>
+    </div>
+    <div class="press-item__cta">
+      <div class="arrow-big">→</div>
+      <span>Articolo completo</span>
+      <span class="muted">10 min lettura</span>
+    </div>
+  </a>
+
+  <a href="#" class="press-item" data-kind="recensione">
+    <div class="press-item__date">15<small>NOV 2025</small></div>
+    <div class="press-item__body">
+      <div class="press-item__source"><span class="kind">Recensione</span>Sentireascoltare</div>
+      <h3 class="press-item__title">"Cinque del giovedì": la EP che ha messo d'accordo critica e pubblico</h3>
+      <p class="press-item__excerpt">Sei tracce in ventitre minuti. Niente di più, niente di meno. Una EP d'esordio che sa di Stooges, di prime cantine, di amici che si sono trovati. La nostra recensione completa, traccia per traccia.</p>
+    </div>
+    <div class="press-item__cta">
+      <div class="arrow-big">→</div>
+      <span>Articolo completo</span>
+      <span class="muted">7.8/10</span>
+    </div>
+  </a>
+
+  <a href="#" class="press-item" data-kind="intervista">
+    <div class="press-item__date">04<small>OTT 2025</small></div>
+    <div class="press-item__body">
+      <div class="press-item__source"><span class="kind">Intervista</span>The Vision</div>
+      <h3 class="press-item__title">"Suonare in Italia oggi è un atto politico". Parola di giovedì</h3>
+      <p class="press-item__excerpt">Una lunga chiacchierata con i cinque membri della band romana su cosa significa fare rock in un'industria che chiede solo numeri. Sulle major, sui festival, sui locali che chiudono. E su perché ne vale ancora la pena.</p>
+    </div>
+    <div class="press-item__cta">
+      <div class="arrow-big">→</div>
+      <span>Articolo completo</span>
+      <span class="muted">18 min lettura</span>
+    </div>
+  </a>
+
+  <a href="#" class="press-item" data-kind="recensione">
+    <div class="press-item__date">22<small>SET 2025</small></div>
+    <div class="press-item__body">
+      <div class="press-item__source"><span class="kind">Recensione</span>Indie For Bunnies</div>
+      <h3 class="press-item__title">"Trastevere": singolo d'esordio che suona già come un classico</h3>
+      <p class="press-item__excerpt">Tre minuti e quaranta secondi di puro garage rock. Il primo singolo di giovedì ha tutta la lo-fi grezzezza dei demo dei Libertines, ma con una scrittura italiana che richiama Cremonini delle origini.</p>
+    </div>
+    <div class="press-item__cta">
+      <div class="arrow-big">→</div>
+      <span>Articolo completo</span>
+      <span class="muted">★★★★☆</span>
+    </div>
+  </a>
+
+  <a href="#" class="press-item" data-kind="copertina">
+    <div class="press-item__date">15<small>MAG 2025</small></div>
+    <div class="press-item__body">
+      <div class="press-item__source"><span class="kind">Copertina</span>Mucchio Selvaggio</div>
+      <h3 class="press-item__title">"Le band emergenti più interessanti del 2025": giovedì in copertina</h3>
+      <p class="press-item__excerpt">A maggio 2025 Mucchio Selvaggio dedica una copertina e nove pagine alle nuove formazioni rock italiane. Giovedì è la cover band insieme ai Bnkr44 e ai Whitemary. Intervista lunga, tante foto, una conferma.</p>
+    </div>
+    <div class="press-item__cta">
+      <div class="arrow-big">→</div>
+      <span>Articolo completo</span>
+      <span class="muted">20 min lettura</span>
+    </div>
+  </a>
+
+</div>
+
+<!-- RADIO / PODCAST -->
+<section class="radio">
+  <div class="eyebrow" style="color: var(--bone);">Anche in radio</div>
+  <h2>Si sentono.</h2>
+  <div class="radio__grid">
+    <a href="#" class="radio-card">
+      <div class="radio-card__kind">Podcast — Spotify</div>
+      <div class="radio-card__title">Pillole — Da soli ci pensiamo noi</div>
+      <p>Ospiti del podcast di Marco Maisano. 50 minuti su come scrivere canzoni in cinque, sulle prove in cantina, sulla differenza tra emergente e indipendente.</p>
+      <div class="radio-card__meta"><span>03.04.2026</span><span>Ascolta →</span></div>
+    </a>
+    <a href="#" class="radio-card">
+      <div class="radio-card__kind">Radio Capital — Rock Show</div>
+      <div class="radio-card__title">In radio con Linus</div>
+      <p>"Ce la Florida" entra in rotazione su Radio Capital. Intervista live di trenta minuti tra una canzone e l'altra, con Linus che chiede se davvero ce l'abbiamo, la Florida.</p>
+      <div class="radio-card__meta"><span>18.04.2026</span><span>Riascolta →</span></div>
+    </a>
+    <a href="#" class="radio-card">
+      <div class="radio-card__kind">Rai Radio 2 — Indie</div>
+      <div class="radio-card__title">Indie con Carolina Di Domenico</div>
+      <p>Live in studio: una chitarra acustica, due voci, "Più di te" in versione spogliata. Più una lunga chiacchierata su Roma e su perché non vogliamo trasferirci.</p>
+      <div class="radio-card__meta"><span>11.05.2026</span><span>Riascolta →</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- PRESS KIT CTA -->
+<section class="kit">
+  <div class="eyebrow center" style="justify-content: center;">Press kit</div>
+  <h2>Scrivi anche tu<br/>su di <span class="accent">noi.</span></h2>
+  <p>Press kit completo (foto in alta, bio breve e lunga, logo, rider tecnico, contatti management) disponibile in download. Per richieste interviste e accrediti, scrivi a press@giovedi.band, ti rispondiamo entro 48h.</p>
+  <div class="flex gap-2" style="justify-content: center;">
+    <a href="#" class="btn btn--accent">Scarica press kit (12mb) <span class="arrow">→</span></a>
+    <a href="mailto:press@giovedi.band" class="btn btn--outline">press@giovedi.band <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- LINEUP RIBBON -->
+<div class="lineup" aria-hidden="true">
+  <div class="lineup__inner">
+    <span>Rolling Stone</span><span class="star">★</span>
+    <span>Rumore</span><span class="star">★</span>
+    <span>Rockit</span><span class="star">★</span>
+    <span>Billboard</span><span class="star">★</span>
+    <span>Esquire</span>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer__brand">giovedì<small>Indie rock — Roma — dal 2022</small></div>
+  <div>
+    <h4>Sito</h4>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Tour.html">Tour</a></li>
+      <li><a href="Merch.html">Merch</a></li>
+      <li><a href="Dicono di noi.html">Dicono di noi</a></li>
+      <li><a href="Riferimenti.html">Riferimenti</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Press</h4>
+    <ul>
+      <li><a href="#">Press kit</a></li>
+      <li><a href="#">Foto stampa</a></li>
+      <li><a href="#">Bio</a></li>
+      <li><a href="#">Logo & wordmark</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Contatti</h4>
+    <ul>
+      <li><a href="#">press@giovedi.band</a></li>
+      <li><a href="#">booking@giovedi.band</a></li>
+      <li><a href="#">@giovedi.band</a></li>
+    </ul>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 giovedì</span>
+    <span>Sito di mercoledì, online di giovedì.</span>
+  </div>
+</footer>
+
+<script>
+  const pBtns = document.querySelectorAll('#pressFilters button');
+  pBtns.forEach(b => b.addEventListener('click', () => {
+    pBtns.forEach(x => x.classList.remove('is-active'));
+    b.classList.add('is-active');
+    const k = b.dataset.kind;
+    document.querySelectorAll('.press-item').forEach(it => {
+      it.style.display = (k === 'all' || it.dataset.kind === k) ? '' : 'none';
+    });
+  }));
+</script>
+
+<script src="interactions.js"></script>
+
+</body>
+</html>

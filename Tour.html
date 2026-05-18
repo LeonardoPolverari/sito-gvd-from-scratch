@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>giovedì — tour</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  .tour-hero {
+    position: relative;
+    height: 56vh;
+    min-height: 420px;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .tour-hero__img {
+    position: absolute; inset: 0;
+    background: url('assets/photos/live-2.jpg') center 30% / cover;
+    filter: grayscale(1) contrast(1.05) brightness(0.65);
+  }
+  .tour-hero__img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, transparent 50%, rgba(0,0,0,0.7) 100%);
+  }
+  .tour-hero__title {
+    position: absolute;
+    left: 24px; bottom: 24px; right: 24px;
+    color: var(--bone);
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .tour-hero h1 {
+    font-size: clamp(96px, 18vw, 280px);
+    line-height: 0.82;
+    letter-spacing: -0.01em;
+  }
+  .tour-hero h1 small {
+    display: block;
+    font-family: var(--f-mono);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .tour-hero__stats {
+    text-align: right;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    display: flex;
+    gap: 28px;
+  }
+  .tour-hero__stats strong {
+    display: block;
+    font-family: var(--f-display);
+    font-size: 64px;
+    line-height: 0.9;
+    color: var(--bone);
+    letter-spacing: 0;
+  }
+  .tour-hero__stats div span { color: var(--accent); }
+
+  /* Filters */
+  .filters {
+    display: flex;
+    gap: 0;
+    border-bottom: var(--rule);
+    padding: 0 24px;
+    background: var(--bg);
+    position: sticky;
+    top: 50px;
+    z-index: 20;
+    overflow-x: auto;
+  }
+  .filters button {
+    appearance: none;
+    background: transparent;
+    border: none;
+    border-right: var(--hairline);
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding: 16px 22px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  .filters button:hover { background: var(--ink); color: var(--bone); }
+  .filters button.is-active { background: var(--accent); color: var(--bone); }
+  .filters .spacer { flex: 1; border-right: none; }
+  .filters .info { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; padding: 16px 0; color: var(--muted); white-space: nowrap; }
+
+  /* Date list */
+  .tour-list { padding: 0 24px 48px; }
+  .month {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    align-items: start;
+    border-bottom: var(--rule);
+    padding: 32px 0 16px;
+    gap: 24px;
+  }
+  .month__label {
+    font-family: var(--f-display);
+    font-size: 84px;
+    line-height: 0.85;
+    text-transform: uppercase;
+    position: sticky;
+    top: 110px;
+    align-self: start;
+  }
+  .month__label small {
+    display: block;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .month__dates { display: flex; flex-direction: column; }
+  .date-row {
+    display: grid;
+    grid-template-columns: 80px 1fr 1.4fr 1fr auto;
+    align-items: center;
+    gap: 24px;
+    padding: 22px 12px;
+    border-top: var(--hairline);
+    transition: background 0.15s, color 0.15s, padding-left 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+  .date-row:first-child { border-top: none; }
+  .date-row:hover { background: var(--ink); color: var(--bone); padding-left: 28px; }
+  .date-row:hover .city { color: var(--accent); }
+  .date-row:hover .pill { border-color: var(--bone); color: var(--bone); }
+  .day {
+    font-family: var(--f-display);
+    font-size: 56px;
+    line-height: 0.85;
+    text-align: center;
+  }
+  .day small {
+    display: block;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .city {
+    font-family: var(--f-display);
+    font-size: 42px;
+    line-height: 0.9;
+    text-transform: uppercase;
+    transition: color 0.15s;
+  }
+  .venue {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .venue strong { display: block; font-family: var(--f-display); font-size: 18px; letter-spacing: 0; }
+  .pill {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid currentColor;
+    display: inline-block;
+  }
+  .pill--sold { background: var(--accent); border-color: var(--accent); color: var(--bone); }
+  .pill--last { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+  .pill--free { background: transparent; }
+  .row-cta {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border: 2px solid currentColor;
+    padding: 10px 14px;
+    transition: all 0.15s;
+  }
+  .date-row:hover .row-cta { background: var(--accent); border-color: var(--accent); color: var(--bone); }
+
+  /* Past tour */
+  .past {
+    border-top: var(--rule-thick);
+    padding: 64px 24px;
+    background: var(--ink);
+    color: var(--bone);
+  }
+  .past h2 {
+    font-size: clamp(64px, 10vw, 160px);
+    color: var(--bone);
+    margin-bottom: 32px;
+  }
+  .past__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .past-row {
+    padding: 16px;
+    border: 1px solid rgba(255,255,255,0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: background 0.15s;
+  }
+  .past-row:hover { background: rgba(255,255,255,0.05); }
+  .past-row .day-num { font-family: var(--f-display); font-size: 40px; line-height: 0.85; color: var(--accent); }
+  .past-row .city-sm { font-family: var(--f-display); font-size: 22px; line-height: 0.9; text-transform: uppercase; }
+  .past-row .venue-sm { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+
+  /* Booking CTA */
+  .book-cta {
+    padding: 80px 24px;
+    text-align: center;
+    border-bottom: var(--rule);
+  }
+  .book-cta h2 {
+    font-size: clamp(64px, 12vw, 220px);
+    line-height: 0.85;
+    margin-bottom: 24px;
+  }
+  .book-cta h2 .accent { color: var(--accent); }
+  .book-cta p { max-width: 60ch; margin: 0 auto 24px; font-size: 16px; }
+
+  @media (max-width: 800px) {
+    .month { grid-template-columns: 1fr; }
+    .month__label { position: relative; top: auto; font-size: 56px; }
+    .date-row { grid-template-columns: 70px 1fr; }
+    .date-row .venue, .date-row .row-cta { display: none; }
+    .past__grid { grid-template-columns: 1fr 1fr; }
+    .tour-hero__stats { gap: 16px; }
+    .tour-hero__stats strong { font-size: 36px; }
+  }
+</style>
+</head>
+<body data-accent="red" data-screen-label="Tour">
+
+<nav class="nav">
+  <a href="index.html" class="nav__brand">giovedì</a>
+  <div class="nav__items">
+    <a href="index.html">Home</a>
+    <a href="Tour.html" class="is-active">Tour</a>
+    <a href="Merch.html">Merch</a>
+    <a href="Dicono di noi.html">Dicono di noi</a>
+    <a href="Riferimenti.html">Riferimenti</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="tour-hero">
+  <div class="tour-hero__img"></div>
+  <div class="tour-hero__title">
+    <h1><small>Live ▸ 2026</small>Tour<br/>estate.</h1>
+    <div class="tour-hero__stats">
+      <div><strong>14</strong>date</div>
+      <div><strong>09</strong>città</div>
+      <div><strong>03</strong><span>sold out</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<div class="filters" id="filters">
+  <button class="is-active" data-filter="all">Tutte (14)</button>
+  <button data-filter="giu">Giugno</button>
+  <button data-filter="lug">Luglio</button>
+  <button data-filter="ago">Agosto</button>
+  <button data-filter="set">Settembre</button>
+  <span class="spacer"></span>
+  <span class="info">Aggiornato 14.05.2026 ▸ <span style="color:var(--accent)">●</span> Live</span>
+</div>
+
+<!-- TOUR LIST -->
+<div class="tour-list">
+
+  <div class="month" data-month="giu">
+    <h3 class="month__label">Giugno<small>26 ▸ 1 data</small></h3>
+    <div class="month__dates">
+      <a href="#" class="date-row">
+        <div class="day">26<small>VEN</small></div>
+        <div class="city">Roma</div>
+        <div class="venue"><strong>Monk Club</strong>Via Giuseppe Mirri, 35 ▸ h.22</div>
+        <div><span class="pill pill--sold">Sold out</span></div>
+        <div class="row-cta">Lista d'attesa →</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="month" data-month="lug">
+    <h3 class="month__label">Luglio<small>26 ▸ 5 date</small></h3>
+    <div class="month__dates">
+      <a href="#" class="date-row">
+        <div class="day">02<small>GIO</small></div>
+        <div class="city">Milano</div>
+        <div class="venue"><strong>Circolo Magnolia</strong>Via Circonvallazione Idroscalo ▸ h.21</div>
+        <div><span class="pill">Disponibili</span></div>
+        <div class="row-cta">Biglietti →</div>
+      </a>
+      <a href="#" class="date-row">
+        <div class="day">10<small>VEN</small></div>
+        <div class="city">Bologna</div>
+        <div class="venue"><strong>Locomotiv Club</strong>Via Sebastiano Serlio, 25/2 ▸ h.22</div>
+        <div><span class="pill pill--last">Ultimi biglietti</span></div>
+        <div class="row-cta">Biglietti →</div>
+      </a>
+      <a href="#" class="date-row">
+        <div class="day">17<small>VEN</small></div>
+        <div class="city">Napoli</div>
+        <div class="venue"><strong>Duel Beat</strong>Via Coroglio, 154 ▸ h.22</div>
+        <div><span class="pill">Disponibili</span></div>
+        <div class="row-cta">Biglietti →</div>
+      </a>
+      <a href="#" class="date-row">
+        <div class="day">23<small>GIO</small></div>
+        <div class="city">Bari</div>
+        <div class="venue"><strong>Demodè Club</strong>Via Sallustio, 20 ▸ h.21:30</div>
+        <div><span class="pill">Disponibili</span></div>
+        <div class="row-cta">Biglietti →</div>
+      </a>
+      <a href="#" class="date-row">
+        <div class="day">30<small>GIO</small></div>
+        <div class="city">Firenze</div>
+        <div class="venue"><strong>Glue Alternative Concept Space</strong>Viale Manfredo Fanti, 20 ▸ h.22</div>
+        <div><span class="pill">Disponibili</span></div>
+        <div class="row-cta">Biglietti →</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="month" data-month="ago">
+    <h3 class="month__label">Agosto<small>26 ▸ 5 date</small></h3>
+    <div class="month__dates">
+      <a href="#" class="date-row">
+        <div class="day">07<small>VEN</small></div>
+        <div class="city">Sanremo</div>
+        <div class="venue"><strong>Forte Santa Tecla</strong>Festival Unaltrofestival ▸ h.22</div>
+        <div><span class="pill">Disponibili</span></div>
+        <div class="row-cta">Biglietti →</div>
+      </a>
+      <a href="#" class="date-row">
+        <div class="day">12<small>MER</small></div>
+        <div class="city">Cagliari</div>
+        <div class="venue"><strong>Marina Music</strong>Festival Maremoto ▸ h.21</div>
+        <div><span class="pill pill--sold">Sold out</span></div>
+        <div class="row-cta">Lista d'attesa →</div>
+      </a>
+      <a href="#" class="date-row">
+        <div class="day">18<small>MAR</small></div>
+        <div class="city">Lecce</div>
+        <div class="venue"><strong>Officine Cantelmo</strong>Festival Negroamaro Wine ▸ h.22</div>
+        <div><span class="pill">Disponibili</span></div>
+        <div class="row-cta">Biglietti →</div>
+      </a>
+      <a href="#" class="date-row">
+        <div class="day">22<small>SAB</small></div>
+        <div class="city">Padova</div>
+        <div class="venue"><strong>Hall</strong>Via Alessandro Tassoni, 1 ▸ h.22</div>
+        <div><span class="pill">Disponibili</span></div>
+        <div class="row-cta">Biglietti →</div>
+      </a>
+      <a href="#" class="date-row">
+        <div class="day">28<small>VEN</small></div>
+        <div class="city">Torino</div>
+        <div class="venue"><strong>Spazio 211</strong>Via Cigna, 211 ▸ h.22</div>
+        <div><span class="pill pill--last">Ultimi biglietti</span></div>
+        <div class="row-cta">Biglietti →</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="month" data-month="set">
+    <h3 class="month__label">Settembre<small>26 ▸ 3 date</small></h3>
+    <div class="month__dates">
+      <a href="#" class="date-row">
+        <div class="day">05<small>SAB</small></div>
+        <div class="city">Genova</div>
+        <div class="venue"><strong>Crazy Bull Cafè</strong>Via Enrico Pertinace, 9 ▸ h.22</div>
+        <div><span class="pill">Disponibili</span></div>
+        <div class="row-cta">Biglietti →</div>
+      </a>
+      <a href="#" class="date-row">
+        <div class="day">12<small>SAB</small></div>
+        <div class="city">Perugia</div>
+        <div class="venue"><strong>Urban Club</strong>Via dei Loggi, 25 ▸ h.22</div>
+        <div><span class="pill">Disponibili</span></div>
+        <div class="row-cta">Biglietti →</div>
+      </a>
+      <a href="#" class="date-row">
+        <div class="day">19<small>SAB</small></div>
+        <div class="city">Roma</div>
+        <div class="venue"><strong>Atlantico</strong>Viale dell'Oceano Atlantico, 271/D ▸ h.22 — FINALE TOUR</div>
+        <div><span class="pill pill--sold">Sold out</span></div>
+        <div class="row-cta">Lista d'attesa →</div>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<!-- PAST TOURS -->
+<section class="past">
+  <div class="eyebrow" style="color: var(--bone);">Già suonate</div>
+  <h2>Tour primavera 26</h2>
+  <div class="past__grid">
+    <div class="past-row"><div class="day-num">14.03</div><div class="city-sm">Roma</div><div class="venue-sm">Largo Venue ▸ sold out</div></div>
+    <div class="past-row"><div class="day-num">21.03</div><div class="city-sm">Pisa</div><div class="venue-sm">Lumière ▸ pieno</div></div>
+    <div class="past-row"><div class="day-num">28.03</div><div class="city-sm">Verona</div><div class="venue-sm">Colorificio Kroen</div></div>
+    <div class="past-row"><div class="day-num">11.04</div><div class="city-sm">Bologna</div><div class="venue-sm">Freakout ▸ sold out</div></div>
+    <div class="past-row"><div class="day-num">18.04</div><div class="city-sm">Milano</div><div class="venue-sm">Santeria Toscana 31</div></div>
+    <div class="past-row"><div class="day-num">25.04</div><div class="city-sm">Trento</div><div class="venue-sm">Bookique</div></div>
+    <div class="past-row"><div class="day-num">02.05</div><div class="city-sm">Roma</div><div class="venue-sm">Init Club ▸ sold out</div></div>
+    <div class="past-row"><div class="day-num">09.05</div><div class="city-sm">Catania</div><div class="venue-sm">MA Music Club</div></div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="book-cta">
+  <div class="eyebrow center" style="justify-content: center;">Booking</div>
+  <h2>Vuoi farci<br/>suonare <span class="accent">da te?</span></h2>
+  <p>Scrivici. Festival, club, garage, terrazze condominiali: ovunque ci sia presa e pubblico, ci troviamo. Risposta entro tre giorni lavorativi.</p>
+  <div class="flex gap-2" style="justify-content: center;">
+    <a href="mailto:booking@giovedi.band" class="btn btn--accent">booking@giovedi.band <span class="arrow">→</span></a>
+    <a href="Riferimenti.html" class="btn btn--outline">Tutti i contatti <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<!-- LINEUP RIBBON -->
+<div class="lineup" aria-hidden="true">
+  <div class="lineup__inner">
+    <span>14 date</span><span class="star">★</span>
+    <span>9 città</span><span class="star">★</span>
+    <span>3 sold out</span><span class="star">★</span>
+    <span>Estate 26</span><span class="star">★</span>
+    <span>Live</span>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer__brand">giovedì<small>Indie rock — Roma — dal 2022</small></div>
+  <div>
+    <h4>Sito</h4>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Tour.html">Tour</a></li>
+      <li><a href="Merch.html">Merch</a></li>
+      <li><a href="Dicono di noi.html">Dicono di noi</a></li>
+      <li><a href="Riferimenti.html">Riferimenti</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Ascolta</h4>
+    <ul>
+      <li><a href="#">Spotify</a></li>
+      <li><a href="#">Apple Music</a></li>
+      <li><a href="#">YouTube</a></li>
+      <li><a href="#">Bandcamp</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Contatti</h4>
+    <ul>
+      <li><a href="#">@giovedi.band</a></li>
+      <li><a href="#">booking@giovedi.band</a></li>
+      <li><a href="#">press@giovedi.band</a></li>
+    </ul>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 giovedì</span>
+    <span>Sito di mercoledì, online di giovedì.</span>
+  </div>
+</footer>
+
+<script>
+  const filterBtns = document.querySelectorAll('#filters button[data-filter]');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.month').forEach(m => {
+        m.style.display = (f === 'all' || m.dataset.month === f) ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+<script src="interactions.js"></script>
+
+</body>
+</html>

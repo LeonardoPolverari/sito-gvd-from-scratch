@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>giovedì — variante manifesto</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  body { background: var(--bone-2); }
+
+  /* Wheatpaste wall */
+  .wall {
+    position: relative;
+    min-height: calc(100vh - 50px);
+    padding: 60px 24px;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 60px, rgba(0,0,0,0.02) 60px 61px),
+      repeating-linear-gradient(90deg, transparent 0 60px, rgba(0,0,0,0.02) 60px 61px),
+      radial-gradient(ellipse at 30% 20%, #d6cdb6 0%, #c4baa0 100%);
+  }
+  .wall::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.16 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .poster {
+    position: absolute;
+    background: var(--bone);
+    box-shadow:
+      0 1px 0 rgba(0,0,0,0.04),
+      4px 6px 0 rgba(0,0,0,0.12),
+      8px 14px 30px rgba(0,0,0,0.18);
+    padding: 24px;
+    transform-origin: center;
+  }
+  .poster::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.12 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    mix-blend-mode: multiply;
+    pointer-events: none;
+  }
+  .poster .tape {
+    position: absolute;
+    width: 80px; height: 20px;
+    background: rgba(218, 200, 140, 0.6);
+    transform-origin: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+  .poster .tape--tl { top: -10px; left: 12px; transform: rotate(-8deg); }
+  .poster .tape--tr { top: -8px; right: 18px; transform: rotate(7deg); }
+  .poster .tape--bl { bottom: -8px; left: 30%; transform: rotate(6deg); }
+  .poster .tape--br { bottom: -10px; right: 12%; transform: rotate(-5deg); }
+
+  /* Main green poster - star of the show */
+  .poster--main {
+    background: var(--green);
+    color: var(--ink);
+    width: 600px;
+    left: calc(50% - 240px);
+    top: 60px;
+    transform: rotate(-2.5deg);
+    z-index: 5;
+    padding: 36px;
+  }
+  .poster--main h1 {
+    font-family: var(--f-display);
+    font-size: 140px;
+    line-height: 0.82;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+  }
+  .poster--main h1 small {
+    display: block;
+    font-family: var(--f-mono);
+    font-size: 14px;
+    letter-spacing: 0.16em;
+    margin-bottom: 10px;
+    color: var(--ink);
+  }
+  .poster--main .meta {
+    font-family: var(--f-mono);
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 20px;
+    line-height: 1.5;
+  }
+  .poster--main .meta strong {
+    background: var(--ink);
+    color: var(--green);
+    padding: 0 6px;
+  }
+  .poster--main .qr {
+    width: 80px; height: 80px;
+    background: var(--ink);
+    background-image:
+      repeating-linear-gradient(0deg, transparent 0 4px, var(--green) 4px 7px),
+      repeating-linear-gradient(90deg, transparent 0 4px, var(--green) 4px 7px);
+    background-blend-mode: screen;
+    position: absolute;
+    top: 24px; right: 24px;
+    border: 4px solid var(--green);
+  }
+
+  /* Photo cards */
+  .poster--photo {
+    width: 280px;
+    padding: 14px 14px 20px;
+  }
+  .poster--photo .img {
+    width: 100%; aspect-ratio: 4/5;
+    background-size: cover; background-position: center;
+    filter: grayscale(1) contrast(1.05);
+  }
+  .poster--photo .caption {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  .poster--photo-1 { top: 40px; left: 4%; width: 280px; transform: rotate(-7deg); z-index: 3; }
+  .poster--photo-2 { top: 320px; right: 3%; width: 260px; transform: rotate(8deg); z-index: 3; }
+  .poster--photo-3 { bottom: 60px; left: 6%; width: 240px; transform: rotate(5deg); z-index: 3; }
+
+  /* Date flyer */
+  .poster--date {
+    background: var(--accent);
+    color: var(--bone);
+    width: 280px;
+    top: 460px;
+    left: 14%;
+    transform: rotate(4deg);
+    z-index: 4;
+    padding: 28px;
+  }
+  .poster--date .day {
+    font-family: var(--f-display);
+    font-size: 96px;
+    line-height: 0.85;
+  }
+  .poster--date .day small {
+    display: block;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    margin-bottom: 6px;
+  }
+  .poster--date .city {
+    font-family: var(--f-display);
+    font-size: 52px;
+    line-height: 0.85;
+    text-transform: uppercase;
+    margin-top: 8px;
+  }
+  .poster--date .venue {
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 8px;
+    border-top: 1px solid currentColor;
+    padding-top: 8px;
+  }
+
+  /* Single flyer */
+  .poster--single {
+    background: var(--yellow);
+    color: var(--ink);
+    width: 240px;
+    bottom: 100px;
+    right: 8%;
+    transform: rotate(-6deg);
+    z-index: 4;
+    padding: 24px;
+  }
+  .poster--single h3 {
+    font-family: var(--f-display);
+    font-size: 56px;
+    line-height: 0.85;
+    text-transform: uppercase;
+  }
+  .poster--single .kicker {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    margin-bottom: 8px;
+  }
+  .poster--single .listen {
+    margin-top: 14px;
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-top: 1px solid var(--ink);
+    padding-top: 8px;
+  }
+
+  /* Small text flyers */
+  .poster--text {
+    background: var(--bone);
+    color: var(--ink);
+    width: 200px;
+    padding: 18px;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    line-height: 1.4;
+  }
+  .poster--text strong {
+    font-family: var(--f-display);
+    display: block;
+    font-size: 28px;
+    line-height: 0.9;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: var(--accent);
+  }
+  .poster--text-1 { top: 130px; right: 28%; transform: rotate(3deg); z-index: 2; }
+  .poster--text-2 { bottom: 320px; left: 32%; transform: rotate(-4deg); z-index: 2; }
+
+  /* Sticker */
+  .wall .sticker {
+    position: absolute;
+    z-index: 6;
+  }
+  .sticker--bottom-cta {
+    bottom: 30px; right: 24%;
+    transform: rotate(-3deg);
+    background: var(--accent);
+    color: var(--bone);
+    font-family: var(--f-display);
+    font-size: 28px;
+    padding: 10px 18px 6px;
+    border: 2px solid var(--ink);
+    box-shadow: 4px 4px 0 var(--ink);
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform 0.15s;
+    display: inline-block;
+  }
+  .sticker--bottom-cta:hover { transform: rotate(-3deg) translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+
+  /* Hand-drawn arrows (svg) */
+  .arrow-svg {
+    position: absolute;
+    z-index: 5;
+    pointer-events: none;
+  }
+  .arrow-svg path { stroke: var(--ink); stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .arrow-svg.red path { stroke: var(--accent); }
+
+  /* Bottom content sections — same as v1 */
+  .v2-section {
+    background: var(--bg);
+    border-top: var(--rule-thick);
+  }
+
+  @media (max-width: 1100px) {
+    .wall { min-height: 1400px; }
+    .poster--main { width: 90%; left: 5%; transform: rotate(-1.5deg); }
+    .poster--main h1 { font-size: 88px; }
+    .poster--photo, .poster--date, .poster--single { display: none; }
+    .poster--text { display: none; }
+    .arrow-svg { display: none; }
+  }
+</style>
+</head>
+<body data-accent="red" data-screen-label="Home V2 — Manifesto">
+
+<nav class="nav">
+  <a href="index.html" class="nav__brand">giovedì</a>
+  <div class="nav__items">
+    <a href="index.html" class="is-active">Home</a>
+    <a href="Tour.html">Tour</a>
+    <a href="Merch.html">Merch</a>
+    <a href="Dicono di noi.html">Dicono di noi</a>
+    <a href="Riferimenti.html">Riferimenti</a>
+  </div>
+</nav>
+
+<section class="wall">
+
+  <!-- arrow pointing from green poster to date -->
+  <svg class="arrow-svg red" style="top: 480px; left: 30%;" width="180" height="120" viewBox="0 0 180 120">
+    <path d="M10 20 Q 60 90 150 95 M 130 80 L 150 95 L 140 75" />
+  </svg>
+
+  <!-- arrow pointing to single -->
+  <svg class="arrow-svg" style="top: 500px; right: 16%;" width="200" height="100" viewBox="0 0 200 100">
+    <path d="M10 50 Q 80 10 180 50 M 170 35 L 180 50 L 165 60" />
+  </svg>
+
+  <!-- Photo 1: Florida hand -->
+  <div class="poster poster--photo poster--photo-1">
+    <span class="tape tape--tl"></span>
+    <div class="img" style="background-image: url('assets/photos/florida-11.jpg');"></div>
+    <div class="caption">▸ Trastevere, marzo '26<br/>Foto: Margherita De Santis</div>
+  </div>
+
+  <!-- Photo 2: live -->
+  <div class="poster poster--photo poster--photo-2">
+    <span class="tape tape--tr"></span>
+    <span class="tape tape--bl"></span>
+    <div class="img" style="background-image: url('assets/photos/live-2.jpg');"></div>
+    <div class="caption">▸ Largo Venue, Roma<br/>15.03.26 — sold out</div>
+  </div>
+
+  <!-- Main GREEN poster -->
+  <div class="poster poster--main">
+    <span class="tape tape--tl"></span>
+    <span class="tape tape--tr"></span>
+    <div class="qr"></div>
+    <h1><small>FUORI ORA — 4° SINGOLO</small>più di me<br/>più di te<br/>più di noi<br/>ce la florida</h1>
+    <div class="meta">
+      ▸ Singolo + video — 14.05.2026<br/>
+      ▸ <strong>giovedì</strong> ▸ Spotify, Apple Music, YouTube<br/>
+      ▸ <strong>26.06</strong> Monk Roma ▸ <strong>02.07</strong> Magnolia Milano
+    </div>
+  </div>
+
+  <!-- Date flyer -->
+  <div class="poster poster--date">
+    <span class="tape tape--tl"></span>
+    <div class="day">26.06<small>VEN — H.22</small></div>
+    <div class="city">Roma</div>
+    <div class="venue">Monk Club — Via Mirri 35<br/>★ SOLD OUT ★ Lista d'attesa aperta</div>
+  </div>
+
+  <!-- Single flyer -->
+  <div class="poster poster--single">
+    <span class="tape tape--tr"></span>
+    <div class="kicker">★ NUOVO SINGOLO ★</div>
+    <h3>Ce la<br/>Florida</h3>
+    <div class="listen">▸ Ascolta su Spotify<br/>▸ Su tutte le piattaforme<br/>▸ giovedì.band/listen</div>
+  </div>
+
+  <!-- Small text 1: press -->
+  <div class="poster poster--text poster--text-1">
+    <span class="tape tape--tl"></span>
+    <strong>«ce la fanno»</strong>
+    — Rolling Stone, 4 stelle al nuovo singolo. Recensione completa nel numero di maggio.
+  </div>
+
+  <!-- Small text 2: bio -->
+  <div class="poster poster--text poster--text-2">
+    <span class="tape tape--tr"></span>
+    <strong>Chi siamo?</strong>
+    Cinque ragazzi di Roma. Indie rock. Dal 2022. Suoniamo dove ci fanno suonare. Anche al tuo compleanno se hai una buona presa.
+  </div>
+
+  <!-- Photo 3: shoot drums -->
+  <div class="poster poster--photo poster--photo-3">
+    <span class="tape tape--tl"></span>
+    <span class="tape tape--br"></span>
+    <div class="img" style="background-image: url('assets/photos/shoot-1.jpg');"></div>
+    <div class="caption">▸ Shoot Florida, aprile '26<br/>Tommaso alla batteria</div>
+  </div>
+
+  <!-- CTA sticker -->
+  <a href="Tour.html" class="sticker sticker--bottom-cta">TOUR ESTATE 26 →</a>
+
+</section>
+
+<!-- (the same lower sections can follow — kept simple here) -->
+<section class="v2-section" style="padding: 80px 24px; text-align: center; border-bottom: var(--rule);">
+  <div class="eyebrow center" style="justify-content: center;">Variante manifesto</div>
+  <h2 style="font-size: clamp(56px, 9vw, 140px); line-height: 0.85; margin: 16px 0 16px;">Sotto al manifesto<br/>il sito è <span style="color: var(--accent);">lo stesso.</span></h2>
+  <p style="max-width: 56ch; margin: 0 auto 24px; font-size: 16px;">Cambia solo la testata della home: hero a wheatpaste invece di full-bleed photo. Tutte le altre pagine restano quelle che hai visto in V1.</p>
+  <div class="flex gap-2" style="justify-content: center;">
+    <a href="index.html" class="btn btn--accent">Variante 1 — Poster <span class="arrow">→</span></a>
+    <a href="Variante Newspaper.html" class="btn btn--outline">Variante 3 — Newspaper <span class="arrow">→</span></a>
+    <a href="Varianti Home.html" class="btn">Confronto a 3 <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer__brand">giovedì<small>Indie rock — Roma — dal 2022</small></div>
+  <div><h4>Sito</h4><ul><li><a href="index.html">Home</a></li><li><a href="Tour.html">Tour</a></li><li><a href="Merch.html">Merch</a></li><li><a href="Dicono di noi.html">Dicono di noi</a></li><li><a href="Riferimenti.html">Riferimenti</a></li></ul></div>
+  <div><h4>Ascolta</h4><ul><li><a href="#">Spotify</a></li><li><a href="#">Apple Music</a></li><li><a href="#">YouTube</a></li></ul></div>
+  <div><h4>Contatti</h4><ul><li><a href="#">booking@giovedi.band</a></li><li><a href="#">@giovedi.band</a></li></ul></div>
+  <div class="footer__bottom"><span>© 2026 giovedì</span><span>Variante Manifesto.</span></div>
+</footer>
+
+<script src="interactions.js"></script>
+
+</body>
+</html>

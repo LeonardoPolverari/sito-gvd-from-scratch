@@ -1,0 +1,619 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>giovedì — merch</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  /* Merch hero */
+  .merch-hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    border-bottom: var(--rule);
+  }
+  .merch-hero__text {
+    padding: 64px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+  }
+  .merch-hero h1 {
+    font-size: clamp(80px, 12vw, 200px);
+    line-height: 0.82;
+  }
+  .merch-hero h1 .accent { color: var(--accent); }
+  .merch-hero p { font-size: 18px; line-height: 1.5; max-width: 50ch; }
+  .merch-hero__img {
+    background: url('assets/photos/cinema.jpg') center/cover;
+    min-height: 520px;
+    position: relative;
+  }
+  .merch-hero__img::after {
+    content: 'SHOP ▸ POWERED BY SHOPIFY';
+    position: absolute;
+    bottom: 16px; left: 16px;
+    background: var(--ink); color: var(--bone);
+    font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+    padding: 6px 10px;
+  }
+
+  /* Bar */
+  .shop-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 24px;
+    border-bottom: var(--rule);
+    background: var(--ink);
+    color: var(--bone);
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    position: sticky;
+    top: 50px;
+    z-index: 20;
+  }
+  .shop-bar__filters { display: flex; gap: 8px; flex-wrap: wrap; }
+  .shop-bar__filters button {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: var(--bone);
+    font: inherit;
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .shop-bar__filters button:hover, .shop-bar__filters button.is-active {
+    background: var(--accent); border-color: var(--accent);
+  }
+  .shop-bar__cart {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .shop-bar__cart .bag {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgba(255,255,255,0.3); padding: 6px 12px;
+  }
+  .shop-bar__cart .bag-count { background: var(--accent); color: var(--bone); padding: 0 6px; border-radius: 999px; font-size: 10px; min-width: 18px; text-align: center; }
+
+  /* Product grid */
+  .products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: var(--rule);
+  }
+  .product {
+    border-right: var(--hairline);
+    border-bottom: var(--hairline);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: background 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .product:nth-child(3n) { border-right: none; }
+  .product:hover { background: var(--bone-2); }
+  .product__img {
+    aspect-ratio: 4 / 5;
+    position: relative;
+    overflow: hidden;
+    background: var(--bone-2);
+  }
+  .product__img .ph-tee {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+  }
+  .product__badge {
+    position: absolute;
+    top: 12px; left: 12px;
+    background: var(--accent); color: var(--bone);
+    font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 5px 9px;
+    z-index: 2;
+  }
+  .product__badge--sold { background: var(--ink); }
+  .product__badge--new { background: var(--green); color: var(--ink); }
+  .product__badge--limited { background: var(--yellow); color: var(--ink); }
+  .product__info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: var(--hairline);
+  }
+  .product__name {
+    font-family: var(--f-display);
+    font-size: 32px;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+  .product__cat { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .product__price-row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+  .product__price { font-family: var(--f-display); font-size: 26px; }
+  .product__add {
+    appearance: none;
+    background: var(--ink); color: var(--bone);
+    border: 2px solid var(--ink);
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .product__add:hover { background: var(--accent); border-color: var(--accent); }
+  .product__sizes { display: flex; gap: 4px; margin-top: 8px; flex-wrap: wrap; }
+  .product__sizes span {
+    font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.06em;
+    padding: 2px 6px;
+    border: 1px solid var(--ink);
+    text-transform: uppercase;
+  }
+  .product__sizes .gone { opacity: 0.3; text-decoration: line-through; }
+
+  /* Lookbook strip */
+  .lookbook {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-bottom: var(--rule);
+  }
+  .lookbook__panel {
+    aspect-ratio: 4 / 5;
+    background-size: cover; background-position: center;
+    position: relative;
+    filter: grayscale(1);
+    transition: filter 0.4s;
+  }
+  .lookbook__panel:hover { filter: none; }
+  .lookbook__panel::after {
+    content: attr(data-tag);
+    position: absolute;
+    bottom: 16px; left: 16px;
+    background: var(--accent); color: var(--bone);
+    font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 5px 10px;
+  }
+
+  /* Shipping */
+  .shipping {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-bottom: var(--rule);
+  }
+  .ship-cell {
+    padding: 40px 32px;
+    border-right: var(--hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .ship-cell:last-child { border-right: none; }
+  .ship-cell .num {
+    font-family: var(--f-display);
+    font-size: 84px;
+    line-height: 0.85;
+    color: var(--accent);
+  }
+  .ship-cell h3 { font-size: 28px; }
+  .ship-cell p { font-size: 14px; line-height: 1.5; max-width: 32ch; }
+
+  /* Newsletter */
+  .news {
+    background: var(--ink);
+    color: var(--bone);
+    padding: 64px 24px;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 48px;
+    align-items: center;
+    border-bottom: var(--rule);
+  }
+  .news h2 { font-size: clamp(48px, 7vw, 96px); color: var(--bone); }
+  .news h2 .accent { color: var(--accent); }
+  .news p { color: rgba(239, 233, 220, 0.7); font-size: 14px; max-width: 50ch; margin-top: 12px; }
+  .news__form { display: flex; gap: 0; }
+  .news__form input {
+    background: transparent;
+    border: 2px solid var(--bone);
+    color: var(--bone);
+    border-right: none;
+    flex: 1;
+  }
+  .news__form input::placeholder { color: rgba(239, 233, 220, 0.4); }
+  .news__form button {
+    background: var(--accent);
+    color: var(--bone);
+    border: 2px solid var(--accent);
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    padding: 0 24px;
+    cursor: pointer;
+  }
+
+  @media (max-width: 900px) {
+    .merch-hero { grid-template-columns: 1fr; }
+    .merch-hero__text { padding: 32px 20px; }
+    .products { grid-template-columns: 1fr 1fr; }
+    .product:nth-child(3n) { border-right: var(--hairline); }
+    .product:nth-child(2n) { border-right: none; }
+    .lookbook { grid-template-columns: 1fr; }
+    .shipping { grid-template-columns: 1fr; }
+    .ship-cell { border-right: none; border-bottom: var(--hairline); }
+    .news { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body data-accent="red" data-screen-label="Merch">
+
+<nav class="nav">
+  <a href="index.html" class="nav__brand">giovedì</a>
+  <div class="nav__items">
+    <a href="index.html">Home</a>
+    <a href="Tour.html">Tour</a>
+    <a href="Merch.html" class="is-active">Merch</a>
+    <a href="Dicono di noi.html">Dicono di noi</a>
+    <a href="Riferimenti.html">Riferimenti</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="merch-hero">
+  <div class="merch-hero__text">
+    <div class="eyebrow">Shop ▸ ed. limitata</div>
+    <h1>Indossa<br/>il <span class="accent">giovedì.</span></h1>
+    <p>T-shirt, vinili, poster, cassette, accessori. Spedizioni in tutta Italia (resto del mondo: scrivici, ci proviamo). Tirature corte, ristampe forse mai. Quando finisce, finisce.</p>
+    <div class="flex gap-2">
+      <span class="tag tag--solid">Spedizione 48h</span>
+      <span class="tag">Reso entro 14gg</span>
+      <span class="tag tag--accent">Powered by Shopify</span>
+    </div>
+  </div>
+  <div class="merch-hero__img"></div>
+</section>
+
+<!-- SHOP BAR -->
+<div class="shop-bar">
+  <div class="shop-bar__filters">
+    <button class="is-active" data-cat="all">Tutto (12)</button>
+    <button data-cat="abb">Abbigliamento</button>
+    <button data-cat="vinile">Vinili</button>
+    <button data-cat="poster">Stampe</button>
+    <button data-cat="altro">Altro</button>
+  </div>
+  <div class="shop-bar__cart">
+    <span>Sort: novità ▾</span>
+    <span class="bag">Carrello <span class="bag-count" id="cartCount">0</span></span>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="products" id="products">
+
+  <a class="product" data-cat="abb">
+    <div class="product__img">
+      <span class="product__badge product__badge--new">Nuovo</span>
+      <div class="ph-tee" style="background: linear-gradient(180deg, #efe9dc 0%, #efe9dc 70%, #c8281c 70%, #c8281c 100%); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;">
+        <div style="font-family: var(--f-display); font-size: 72px; line-height: 0.85; text-align: center; padding: 0 30px; color: var(--ink);">giove<span style="color:#c8281c">dì</span></div>
+      </div>
+    </div>
+    <div class="product__info">
+      <div class="product__cat">T-shirt — bianca</div>
+      <div class="product__name">Wordmark Tee</div>
+      <div class="product__sizes"><span>XS</span><span>S</span><span>M</span><span>L</span><span class="gone">XL</span></div>
+      <div class="product__price-row">
+        <div class="product__price">€25</div>
+        <button class="product__add" data-add="Wordmark Tee">+ aggiungi</button>
+      </div>
+    </div>
+  </a>
+
+  <a class="product" data-cat="abb">
+    <div class="product__img">
+      <span class="product__badge product__badge--limited">Limitata 100pz</span>
+      <div class="ph-tee" style="background: #0e0e0e; position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #efe9dc;">
+        <div style="font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.18em;">TOUR ESTATE 26</div>
+        <div style="font-family: var(--f-display); font-size: 56px; line-height: 0.85; color: var(--accent);">giovedì</div>
+        <div style="font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.18em; text-align: center; padding: 0 30px;">ROMA · MILANO · BOLOGNA · NAPOLI · BARI · FIRENZE · SANREMO · CAGLIARI · LECCE · PADOVA · TORINO · GENOVA · PERUGIA</div>
+      </div>
+    </div>
+    <div class="product__info">
+      <div class="product__cat">T-shirt — nera</div>
+      <div class="product__name">Tour Tee Estate 26</div>
+      <div class="product__sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+      <div class="product__price-row">
+        <div class="product__price">€28</div>
+        <button class="product__add" data-add="Tour Tee">+ aggiungi</button>
+      </div>
+    </div>
+  </a>
+
+  <a class="product" data-cat="abb">
+    <div class="product__img">
+      <div class="ph-tee" style="background: #56d96a; position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px;">
+        <div style="font-family: var(--f-display); font-size: 38px; line-height: 0.85; color: var(--ink); text-align: left; width: 100%;">PIÙ DI ME<br/>PIÙ DI TE<br/>PIÙ DI NOI<br/>CE LA<br/>FLORIDA</div>
+      </div>
+    </div>
+    <div class="product__info">
+      <div class="product__cat">T-shirt — verde poster</div>
+      <div class="product__name">Florida Tee</div>
+      <div class="product__sizes"><span>S</span><span>M</span><span>L</span><span class="gone">XL</span></div>
+      <div class="product__price-row">
+        <div class="product__price">€25</div>
+        <button class="product__add" data-add="Florida Tee">+ aggiungi</button>
+      </div>
+    </div>
+  </a>
+
+  <a class="product" data-cat="vinile">
+    <div class="product__img">
+      <span class="product__badge product__badge--new">Prevendita</span>
+      <div class="ph-tee" style="background: radial-gradient(circle at 50% 50%, #0e0e0e 0 30%, #c8281c 30% 32%, #0e0e0e 32% 100%); position: absolute; inset: 0;"></div>
+      <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none;">
+        <div style="background: var(--bg); width: 28%; aspect-ratio: 1; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--f-display); font-size: 16px; text-align: center; line-height: 1;">giove<br/>dì</div>
+      </div>
+    </div>
+    <div class="product__info">
+      <div class="product__cat">Vinile 12" — LP debutto</div>
+      <div class="product__name">Ce la Florida</div>
+      <div class="product__sizes"><span>180g</span><span>red splatter</span><span>numerato</span></div>
+      <div class="product__price-row">
+        <div class="product__price">€32</div>
+        <button class="product__add" data-add="LP Ce la Florida">+ aggiungi</button>
+      </div>
+    </div>
+  </a>
+
+  <a class="product" data-cat="vinile">
+    <div class="product__img">
+      <div class="ph-tee" style="background: var(--yellow); position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 36px;">
+        <div style="font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.18em; color: var(--ink); margin-bottom: 8px;">7" — 45 RPM</div>
+        <div style="font-family: var(--f-display); font-size: 44px; line-height: 0.85; color: var(--ink); text-align: center;">Più di te</div>
+        <div style="font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; color: var(--ink); margin-top: 12px;">B/W ▸ Trastevere</div>
+      </div>
+    </div>
+    <div class="product__info">
+      <div class="product__cat">Vinile 7" — 45 giri</div>
+      <div class="product__name">Più di te / Trastevere</div>
+      <div class="product__sizes"><span>vinile giallo</span><span>200pz</span></div>
+      <div class="product__price-row">
+        <div class="product__price">€14</div>
+        <button class="product__add" data-add="7-inch">+ aggiungi</button>
+      </div>
+    </div>
+  </a>
+
+  <a class="product" data-cat="poster">
+    <div class="product__img" style="background-image: url('assets/photos/florida-11.jpg'); background-size: cover; background-position: center;"></div>
+    <div class="product__info">
+      <div class="product__cat">Poster — serigrafia 50x70</div>
+      <div class="product__name">Manifesto Florida</div>
+      <div class="product__sizes"><span>numerato</span><span>50pz</span></div>
+      <div class="product__price-row">
+        <div class="product__price">€18</div>
+        <button class="product__add" data-add="Poster Florida">+ aggiungi</button>
+      </div>
+    </div>
+  </a>
+
+  <a class="product" data-cat="abb">
+    <div class="product__img">
+      <div class="ph-tee" style="background: var(--bone-2); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 40px;">
+        <div style="font-family: var(--f-display); font-size: 24px; line-height: 0.95; text-align: center; color: var(--ink); transform: rotate(-3deg);">
+          <div style="font-size: 14px; font-family: var(--f-mono); letter-spacing: 0.16em; margin-bottom: 8px;">CREW</div>
+          giovedì<br/><span style="color:var(--accent)">staff</span>
+        </div>
+      </div>
+    </div>
+    <div class="product__info">
+      <div class="product__cat">Felpa — cappuccio</div>
+      <div class="product__name">Crew Hoodie</div>
+      <div class="product__sizes"><span>S</span><span>M</span><span>L</span><span>XL</span></div>
+      <div class="product__price-row">
+        <div class="product__price">€55</div>
+        <button class="product__add" data-add="Crew Hoodie">+ aggiungi</button>
+      </div>
+    </div>
+  </a>
+
+  <a class="product" data-cat="altro">
+    <div class="product__img">
+      <div class="ph-tee" style="background: var(--ink); position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;">
+        <div style="width: 50%; aspect-ratio: 1.6/1; background: var(--bone); display: flex; align-items: center; justify-content: center; font-family: var(--f-display); font-size: 28px; transform: rotate(-2deg);">giovedì</div>
+        <div style="font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.18em; color: var(--bone);">PATCH RICAMATA</div>
+      </div>
+    </div>
+    <div class="product__info">
+      <div class="product__cat">Toppa — ricamata</div>
+      <div class="product__name">Patch Wordmark</div>
+      <div class="product__sizes"><span>termoadesiva</span><span>10x4cm</span></div>
+      <div class="product__price-row">
+        <div class="product__price">€6</div>
+        <button class="product__add" data-add="Patch">+ aggiungi</button>
+      </div>
+    </div>
+  </a>
+
+  <a class="product" data-cat="altro">
+    <div class="product__img">
+      <div class="ph-tee" style="background: var(--accent); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 40px;">
+        <div style="font-family: var(--f-display); font-size: 64px; line-height: 0.85; color: var(--bone); transform: rotate(-4deg); text-align: center;">stickers<br/><span style="font-size: 24px; font-family: var(--f-mono); letter-spacing: 0.12em;">pack ×8</span></div>
+      </div>
+    </div>
+    <div class="product__info">
+      <div class="product__cat">Adesivi — pack 8 pezzi</div>
+      <div class="product__name">Sticker Pack</div>
+      <div class="product__sizes"><span>vinile</span><span>vari formati</span></div>
+      <div class="product__price-row">
+        <div class="product__price">€8</div>
+        <button class="product__add" data-add="Sticker Pack">+ aggiungi</button>
+      </div>
+    </div>
+  </a>
+
+  <a class="product" data-cat="poster">
+    <div class="product__img" style="background-image: url('assets/photos/live-2.jpg'); background-size: cover; background-position: center; filter: contrast(1.1);"></div>
+    <div class="product__info">
+      <div class="product__cat">Stampa fotografica — 30x40</div>
+      <div class="product__name">Live ▸ Roma 03.26</div>
+      <div class="product__sizes"><span>fine art</span><span>30pz</span><span>firmato</span></div>
+      <div class="product__price-row">
+        <div class="product__price">€35</div>
+        <button class="product__add" data-add="Foto Live">+ aggiungi</button>
+      </div>
+    </div>
+  </a>
+
+  <a class="product" data-cat="altro">
+    <div class="product__img">
+      <span class="product__badge product__badge--sold">Esaurito</span>
+      <div class="ph-tee" style="background: #1a1a1a; position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--bone); opacity: 0.4;">
+        <div style="width: 38%; aspect-ratio: 1.5/1; background: var(--bone); color: var(--ink); display: flex; align-items: center; justify-content: center; font-family: var(--f-display); font-size: 24px;">cassetta</div>
+        <div style="font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.18em;">SIDE A · SIDE B</div>
+      </div>
+    </div>
+    <div class="product__info">
+      <div class="product__cat">Cassetta — edizione speciale</div>
+      <div class="product__name">Demo Cassette</div>
+      <div class="product__sizes"><span class="gone">100pz</span></div>
+      <div class="product__price-row">
+        <div class="product__price">€12</div>
+        <button class="product__add" data-add="Cassette" disabled style="opacity: 0.4; cursor: not-allowed;">Esaurito</button>
+      </div>
+    </div>
+  </a>
+
+  <a class="product" data-cat="abb">
+    <div class="product__img">
+      <div class="ph-tee" style="background: var(--bone); position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;">
+        <div style="width: 40%; aspect-ratio: 1.2/1; background: var(--ink); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--f-display); font-size: 16px; color: var(--bone); padding: 20px; text-align: center; line-height: 0.9;">giove<br/>dì</div>
+        <div style="font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.18em; color: var(--ink);">CAPPELLINO ▸ 6 PANELS</div>
+      </div>
+    </div>
+    <div class="product__info">
+      <div class="product__cat">Cappellino — 6 pannelli</div>
+      <div class="product__name">Wordmark Cap</div>
+      <div class="product__sizes"><span>nero</span><span>panna</span></div>
+      <div class="product__price-row">
+        <div class="product__price">€22</div>
+        <button class="product__add" data-add="Cap">+ aggiungi</button>
+      </div>
+    </div>
+  </a>
+
+</div>
+
+<!-- LOOKBOOK -->
+<div class="lookbook">
+  <div class="lookbook__panel" data-tag="Lookbook ▸ 01" style="background-image: url('assets/photos/shoot-4.jpg');"></div>
+  <div class="lookbook__panel" data-tag="Lookbook ▸ 02" style="background-image: url('assets/photos/florida-19.jpg');"></div>
+  <div class="lookbook__panel" data-tag="Lookbook ▸ 03" style="background-image: url('assets/photos/cinema.jpg');"></div>
+</div>
+
+<!-- SHIPPING -->
+<div class="shipping">
+  <div class="ship-cell">
+    <div class="num">48h</div>
+    <h3>Spedizione veloce</h3>
+    <p>Spediamo entro 48h lavorative da Roma. Tracciamento sempre incluso. Consegna in Italia in 2-4 giorni.</p>
+  </div>
+  <div class="ship-cell">
+    <div class="num">14gg</div>
+    <h3>Reso facile</h3>
+    <p>Hai 14 giorni per cambiare idea. Reso gratuito in Italia, ti rimborsiamo entro una settimana dal ricevimento.</p>
+  </div>
+  <div class="ship-cell">
+    <div class="num">∞</div>
+    <h3>Resto del mondo</h3>
+    <p>Spediamo ovunque, ma non con tariffe automatiche. Scrivici a <a href="#" style="text-decoration: underline;">shop@giovedi.band</a>, ti facciamo un preventivo.</p>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<section class="news">
+  <div>
+    <div class="eyebrow" style="color: var(--bone);">Drop secret</div>
+    <h2>I drop <span class="accent">prima</span><br/>te li diciamo<br/>via mail.</h2>
+    <p>Nuovi pezzi, ristampe (rare), sconti privati per chi è in lista. Mai più di un'email al mese, promesso. Niente algoritmi di mezzo.</p>
+  </div>
+  <form class="news__form" onsubmit="event.preventDefault(); this.querySelector('input').value=''; this.querySelector('button').textContent='✓ FATTO';">
+    <input type="email" placeholder="la-tua@email.qui" required />
+    <button type="submit">Iscriviti →</button>
+  </form>
+</section>
+
+<!-- LINEUP RIBBON -->
+<div class="lineup lineup--accent" aria-hidden="true">
+  <div class="lineup__inner">
+    <span>Drop estivo</span><span class="star">★</span>
+    <span>Tirature corte</span><span class="star">★</span>
+    <span>Spedizione 48h</span><span class="star">★</span>
+    <span>Quando finisce, finisce</span>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer__brand">giovedì<small>Indie rock — Roma — dal 2022</small></div>
+  <div>
+    <h4>Sito</h4>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Tour.html">Tour</a></li>
+      <li><a href="Merch.html">Merch</a></li>
+      <li><a href="Dicono di noi.html">Dicono di noi</a></li>
+      <li><a href="Riferimenti.html">Riferimenti</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Shop</h4>
+    <ul>
+      <li><a href="#">Spedizione</a></li>
+      <li><a href="#">Reso</a></li>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Termini</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Contatti</h4>
+    <ul>
+      <li><a href="#">shop@giovedi.band</a></li>
+      <li><a href="#">booking@giovedi.band</a></li>
+      <li><a href="#">@giovedi.band</a></li>
+    </ul>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 giovedì — P.IVA 0123456789</span>
+    <span>Shop powered by Shopify.</span>
+  </div>
+</footer>
+
+<script>
+  // Cat filter
+  const catBtns = document.querySelectorAll('.shop-bar__filters button');
+  catBtns.forEach(b => b.addEventListener('click', () => {
+    catBtns.forEach(x => x.classList.remove('is-active'));
+    b.classList.add('is-active');
+    const c = b.dataset.cat;
+    document.querySelectorAll('.product').forEach(p => {
+      p.style.display = (c === 'all' || p.dataset.cat === c) ? '' : 'none';
+    });
+  }));
+  // Cart add
+  let cart = 0;
+  document.querySelectorAll('.product__add').forEach(btn => {
+    if (btn.disabled) return;
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      cart++;
+      document.getElementById('cartCount').textContent = cart;
+      btn.textContent = '✓ aggiunto';
+      setTimeout(() => { btn.textContent = '+ aggiungi'; }, 1400);
+    });
+  });
+</script>
+
+<script src="interactions.js"></script>
+
+</body>
+</html>

@@ -1,61 +1,545 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Giovedì — Home</title>
+<meta charset="utf-8" />
+<title>giovedì — home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="styles.css" />
+<style>
+  /* === HERO === */
+  .hero {
+    position: relative;
+    height: calc(100vh - 50px);
+    min-height: 620px;
+    overflow: hidden;
+    background: var(--ink);
+    color: var(--bone);
+  }
+  .hero__img {
+    position: absolute; inset: 0;
+    background-image: url('assets/photos/live-3.jpg');
+    background-size: cover;
+    background-position: center 38%;
+    filter: grayscale(1) contrast(1.1) brightness(0.85);
+  }
+  .hero__img::after {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 60%, transparent 0%, rgba(0,0,0,0.55) 90%),
+      linear-gradient(180deg, rgba(0,0,0,0.35) 0%, transparent 30%, transparent 60%, rgba(0,0,0,0.7) 100%);
+  }
+  .hero__wordmark {
+    position: absolute;
+    left: 24px;
+    bottom: 6vh;
+    font-family: var(--f-display);
+    text-transform: uppercase;
+    font-size: clamp(96px, 22vw, 340px);
+    line-height: 0.82;
+    color: var(--bone);
+    z-index: 2;
+    letter-spacing: -0.01em;
+  }
+  .hero__wordmark .accent { color: var(--accent); }
+  .hero__stamp {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    z-index: 3;
+    text-align: right;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bone);
+  }
+  .hero__stamp .date {
+    font-family: var(--f-display);
+    font-size: 56px;
+    line-height: 0.9;
+    color: var(--accent);
+    letter-spacing: 0;
+  }
+  .hero__side {
+    position: absolute;
+    left: 24px;
+    top: 24px;
+    z-index: 3;
+    transform-origin: top left;
+    transform: rotate(90deg) translateX(0);
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bone);
+    opacity: 0.85;
+    padding-left: 60px;
+  }
+  .hero__side::before {
+    content: '';
+    display: inline-block;
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    vertical-align: middle;
+    margin-right: 12px;
+  }
+  .hero__cta {
+    position: absolute;
+    right: 24px;
+    bottom: 6vh;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .hero__cta .label {
+    font-family: var(--f-mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bone);
+    opacity: 0.7;
+  }
+  .hero__btn {
+    background: var(--accent);
+    color: var(--bone);
+    border: 2px solid var(--accent);
+    font-family: var(--f-display);
+    font-size: 32px;
+    text-transform: uppercase;
+    padding: 12px 22px 8px;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .hero__btn:hover {
+    background: var(--bone); color: var(--ink); border-color: var(--bone);
+  }
+  .hero__stripes {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 14px;
+    background-image: repeating-linear-gradient(90deg, var(--ink) 0 24px, var(--accent) 24px 48px);
+    z-index: 4;
+  }
 
-  <!-- Google Font -->
-  <link href="https://fonts.googleapis.com/css2?family=Rozha+One&display=swap" rel="stylesheet">
+  /* === SINGOLO === */
+  .single {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    border-bottom: var(--rule);
+  }
+  .single__art {
+    aspect-ratio: 1 / 1;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .single__art-img {
+    position: absolute; inset: 0;
+    background: url('assets/photos/shoot-2.jpg') center/cover;
+    filter: contrast(1.05) saturate(1.2);
+  }
+  .single__art::after {
+    content: 'LP — A SIDE';
+    position: absolute;
+    top: 16px; left: 16px;
+    font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ink); background: var(--yellow); padding: 4px 8px;
+  }
+  .single__art-title {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: var(--ink); color: var(--bone);
+    font-family: var(--f-display);
+    font-size: clamp(40px, 6vw, 88px);
+    line-height: 0.85;
+    padding: 18px 22px;
+    text-transform: uppercase;
+    border-top: 6px solid var(--accent);
+  }
+  .single__art-title small {
+    display: block;
+    font-family: var(--f-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .single__info {
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    justify-content: space-between;
+  }
+  .single__info h2 {
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 0.88;
+  }
+  .single__info p { font-size: 16px; max-width: 44ch; line-height: 1.5; }
+  .single__platforms { display: flex; flex-wrap: wrap; gap: 10px; }
+  .platform {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 2px solid var(--ink); padding: 10px 14px;
+    font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    transition: background 0.15s, color 0.15s;
+  }
+  .platform:hover { background: var(--ink); color: var(--bone); }
+  .platform .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 
-  <!-- Foglio di stile esterno -->
-  <link rel="stylesheet" href="style.css" />
+  /* === DATES === */
+  .dates { padding: 64px 24px 32px; }
+  .dates__head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
+  .dates__head h2 { font-size: clamp(64px, 10vw, 156px); line-height: 0.85; }
+  .dates__list { display: flex; flex-direction: column; }
+  .dates__row {
+    display: grid;
+    grid-template-columns: 140px 1fr 1.4fr 1fr auto;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 8px;
+    border-top: var(--hairline);
+    transition: background 0.15s, color 0.15s, padding-left 0.2s;
+  }
+  .dates__row:last-child { border-bottom: var(--hairline); }
+  .dates__row:hover { background: var(--ink); color: var(--bone); padding-left: 24px; }
+  .dates__row:hover .dates__city { color: var(--accent); }
+  .dates__row:hover .platform { border-color: var(--bone); color: var(--bone); }
+  .dates__date {
+    font-family: var(--f-display);
+    font-size: 44px;
+    line-height: 0.85;
+    text-transform: uppercase;
+  }
+  .dates__date small { display: block; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.14em; }
+  .dates__city {
+    font-family: var(--f-display);
+    font-size: 36px;
+    line-height: 0.9;
+    text-transform: uppercase;
+    transition: color 0.15s;
+  }
+  .dates__venue { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .dates__status { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
+  .dates__status .pill { padding: 4px 8px; border: 1px solid currentColor; display: inline-block; }
+  .dates__status .pill--sold { background: var(--accent); border-color: var(--accent); color: var(--bone); }
+
+  /* === STRIP === */
+  .strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: var(--rule-thick);
+    border-bottom: var(--rule-thick);
+    background: var(--ink);
+  }
+  .strip__cell {
+    aspect-ratio: 4 / 5;
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(1);
+    border-right: 1px solid var(--bone);
+    position: relative;
+    overflow: hidden;
+    transition: filter 0.4s;
+  }
+  .strip__cell:last-child { border-right: none; }
+  .strip__cell:hover { filter: grayscale(0); }
+  .strip__cell::after {
+    content: attr(data-label);
+    position: absolute;
+    bottom: 10px; left: 10px;
+    font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--bone);
+    background: var(--ink);
+    padding: 3px 6px;
+  }
+
+  /* === PRESS === */
+  .press {
+    padding: 64px 24px;
+    background: var(--bone-2);
+    border-top: var(--rule);
+    border-bottom: var(--rule);
+  }
+  .press__head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 32px; flex-wrap: wrap; gap: 16px; }
+  .press__head h2 { font-size: clamp(56px, 8vw, 128px); }
+  .press__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .press-card {
+    background: var(--bone);
+    border: 2px solid var(--ink);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .press-card:hover { transform: translate(-3px, -3px); box-shadow: 6px 6px 0 var(--ink); }
+  .press-card__source { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+  .press-card blockquote {
+    font-family: var(--f-display);
+    font-size: 28px;
+    line-height: 1;
+    text-transform: uppercase;
+    flex-grow: 1;
+  }
+  .press-card blockquote::before { content: '« '; color: var(--accent); }
+  .press-card blockquote::after { content: ' »'; color: var(--accent); }
+  .press-card__meta { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; }
+
+  /* === BIO === */
+  .bio {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: var(--rule);
+  }
+  .bio__img {
+    background: url('assets/photos/shoot-4.jpg') center/cover;
+    min-height: 480px;
+  }
+  .bio__text {
+    padding: 64px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    justify-content: center;
+  }
+  .bio__text h2 { font-size: clamp(48px, 5.5vw, 88px); }
+  .bio__text p { font-size: 18px; line-height: 1.5; max-width: 52ch; }
+  .bio__text p strong { background: var(--accent); color: var(--bone); padding: 0 4px; }
+
+  @media (max-width: 800px) {
+    .hero { height: 80vh; }
+    .hero__wordmark { font-size: clamp(72px, 28vw, 200px); }
+    .single, .bio { grid-template-columns: 1fr; }
+    .single__info { padding: 28px 20px; }
+    .bio__text { padding: 32px 20px; }
+    .dates__row { grid-template-columns: 110px 1fr; gap: 12px; }
+    .dates__venue, .dates__status, .dates__row .platform { display: none; }
+    .strip { grid-template-columns: repeat(2, 1fr); }
+    .press__grid { grid-template-columns: 1fr; }
+  }
+</style>
 </head>
-<body class="home">
+<body data-accent="red" data-noise="on" data-screen-label="Home">
 
-  <!-- TOGGLE NAV (CSS-only) -->
-  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" />
-
-  <!-- Pulsante hamburger (3 linee bianche sul lato destro) -->
-  <label class="hamburger" for="nav-toggle" aria-label="Apri menù" role="button">
-    <span class="bar"></span>
-    <span class="bar"></span>
-    <span class="bar"></span>
-    <span class="sr-only">Apri/Chiudi menù</span>
-  </label>
-
-  <!-- Backdrop cliccabile per chiudere -->
-  <label class="menu-backdrop" for="nav-toggle" aria-hidden="true"></label>
-
-  <!-- Drawer destro opaco -->
-  <!-- Drawer destro opaco -->
-  <aside class="side-drawer" aria-label="Menu laterale">
-    <nav id="main-nav" class="menu">
-    </nav>
-  </aside>
-
-
-  <!-- Logo/nome sempre visibile mentre il testo scorre -->
-  <div class="brand-fixed">
-    GIOVEDÌ
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="nav__brand">giovedì</a>
+  <div class="nav__items">
+    <a href="index.html" class="is-active">Home</a>
+    <a href="Tour.html">Tour</a>
+    <a href="Merch.html">Merch</a>
+    <a href="Dicono di noi.html">Dicono di noi</a>
+    <a href="Riferimenti.html">Riferimenti</a>
   </div>
+</nav>
 
-  <!-- Strato scuro per contrasto; sotto c'è la foto fissa del body -->
-  <div class="backdrop">
-    <main class="content" aria-label="Contenuto principale">
-      <h1 class="hero-title">Il quarto giorno della settimana</h1>
-      <p class="subtitle">Indie rock romano con cuore pop. Ascolta il brano, guarda il video, vieni al tour.</p>
-
-      <div id="hero-panels" class="hero-panels" aria-live="polite">
-        <!-- I pannelli verranno popolati dinamicamente da js/hero-cards.js -->
-      </div>
-
-      <footer>© Giovedì</footer>
-    </main>
+<!-- HERO -->
+<section class="hero" data-screen-label="Home / Hero">
+  <div class="hero__img"></div>
+  <div class="hero__side">PIÙ DI ME — PIÙ DI TE — PIÙ DI NOI — CE LA FLORIDA</div>
+  <div class="hero__stamp">
+    <div>Prossima data</div>
+    <div class="date" data-scramble>VEN 26.06</div>
+    <div>MONK — ROMA — h.22</div>
   </div>
+  <h1 class="hero__wordmark">giove<span class="accent">dì</span></h1>
+  <div class="hero__cta">
+    <div class="label">Tutte le date</div>
+    <a href="Tour.html" class="hero__btn">Tour 26 →</a>
+  </div>
+  <div class="hero__stripes"></div>
+  <div class="sticker sticker--rotate-l sticker--yellow" style="top: 22%; right: 6%;" data-cycle="indie rock<br/>dal 2022|garage rock<br/>made in roma|più di me<br/>più di te<br/>più di noi|fuori<br/>il 4° singolo">indie rock<br/>dal 2022</div>
+</section>
 
-<script src="js/nav.js"></script>
-<script src="js/hero-cards.js"></script>
+<!-- SINGLE -->
+<section class="single" data-screen-label="Home / Singolo">
+  <div class="single__art">
+    <div class="single__art-img"></div>
+    <div class="single__art-title">
+      <small>NUOVO SINGOLO — 14.05.26</small>
+      Ce la<br/>Florida
+    </div>
+  </div>
+  <div class="single__info">
+    <div>
+      <div class="eyebrow">Fuori ora</div>
+      <h2>Il nostro<br/>quarto<br/>singolo.</h2>
+    </div>
+    <p>Registrato in due notti a Trastevere con il furgone parcheggiato sotto. Tre chitarre, una batteria, e una storia che ci è capitata a giugno scorso. Più di me, più di te, più di noi — c'è la Florida.</p>
+    <div class="single__platforms">
+      <a href="#" class="platform" style="font-family: &quot;Source Sans Pro&quot;"><span class="dot"></span>Spotify</a>
+      <a href="#" class="platform"><span class="dot"></span>Apple Music</a>
+      <a href="#" class="platform"><span class="dot"></span>YouTube</a>
+      <a href="#" class="platform"><span class="dot"></span>Bandcamp</a>
+    </div>
+  </div>
+</section>
+
+<!-- DATES -->
+<section class="dates" data-screen-label="Home / Date">
+  <div class="dates__head">
+    <div>
+      <div class="eyebrow">In tour</div>
+      <h2>Prossime<br/>date</h2>
+    </div>
+    <a href="Tour.html" class="btn btn--outline">Tour completo <span class="arrow">→</span></a>
+  </div>
+  <div class="dates__list">
+    <a href="#" class="dates__row">
+      <div class="dates__date">26.06<small>VEN 2026</small></div>
+      <div class="dates__city">Roma</div>
+      <div class="dates__venue">Monk Club<br/>Via Giuseppe Mirri, 35</div>
+      <div class="dates__status"><span class="pill pill--sold">Sold out</span></div>
+      <div><span class="platform">Lista d'attesa →</span></div>
+    </a>
+    <a href="#" class="dates__row">
+      <div class="dates__date">02.07<small>GIO 2026</small></div>
+      <div class="dates__city">Milano</div>
+      <div class="dates__venue">Magnolia<br/>Circolo Magnolia, Segrate</div>
+      <div class="dates__status"><span class="pill">Disponibili</span></div>
+      <div><span class="platform">Biglietti →</span></div>
+    </a>
+    <a href="#" class="dates__row">
+      <div class="dates__date">10.07<small>VEN 2026</small></div>
+      <div class="dates__city">Bologna</div>
+      <div class="dates__venue">Locomotiv Club<br/>Via Sebastiano Serlio, 25/2</div>
+      <div class="dates__status"><span class="pill">Disponibili</span></div>
+      <div><span class="platform">Biglietti →</span></div>
+    </a>
+    <a href="#" class="dates__row">
+      <div class="dates__date">17.07<small>VEN 2026</small></div>
+      <div class="dates__city">Napoli</div>
+      <div class="dates__venue">Duel Beat<br/>Via Coroglio, 154</div>
+      <div class="dates__status"><span class="pill">Disponibili</span></div>
+      <div><span class="platform">Biglietti →</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip" data-screen-label="Home / Contact sheet">
+  <div class="strip__cell" data-label="01 — Florida / Trastevere" style="background-image: url('assets/photos/florida-19.jpg');"></div>
+  <div class="strip__cell" data-label="02 — Live / Monk Roma" style="background-image: url('assets/photos/live-1.jpg'); background-position: center 30%;"></div>
+  <div class="strip__cell" data-label="03 — Backstage / Yellow" style="background-image: url('assets/photos/shoot-1.jpg');"></div>
+  <div class="strip__cell" data-label="04 — Cinema Aquila" style="background-image: url('assets/photos/cinema.jpg');"></div>
+</div>
+
+<!-- PRESS -->
+<section class="press" data-screen-label="Home / Press">
+  <div class="press__head">
+    <div>
+      <div class="eyebrow">Dicono di noi</div>
+      <h2>Stampa<br/>&amp; radio</h2>
+    </div>
+    <a href="Dicono di noi.html" class="btn btn--outline">Tutti gli articoli <span class="arrow">→</span></a>
+  </div>
+  <div class="press__grid">
+    <article class="press-card">
+      <div class="press-card__source">Rolling Stone Italia</div>
+      <blockquote>Una scossa elettrica al rock italiano: cinque ragazzi di Roma che suonano come se fosse il 2003 ma scrivono nel 2026.</blockquote>
+      <div class="press-card__meta"><span>02.05.2026</span><span>Leggi →</span></div>
+    </article>
+    <article class="press-card">
+      <div class="press-card__source">Rumore</div>
+      <blockquote>Il garage rock revival ha finalmente trovato la sua voce italiana. E parla di Florida.</blockquote>
+      <div class="press-card__meta"><span>18.04.2026</span><span>Leggi →</span></div>
+    </article>
+    <article class="press-card">
+      <div class="press-card__source">Rockit</div>
+      <blockquote>Frizzanti, sfrontati, perfettamente fuori tempo massimo. La nuova band romana che non aspettavate.</blockquote>
+      <div class="press-card__meta"><span>11.03.2026</span><span>Leggi →</span></div>
+    </article>
+  </div>
+</section>
+
+<!-- BIO -->
+<section class="bio" data-screen-label="Home / Bio">
+  <div class="bio__img"></div>
+  <div class="bio__text">
+    <div class="eyebrow">Chi siamo</div>
+    <h2>Cinque<br/>ragazzi<br/>di giovedì.</h2>
+    <p><strong>Giovedì</strong> nasce a Roma nel 2022 da una jam in cantina che doveva durare un'ora e invece è andata avanti tre giorni. Da allora abbiamo pubblicato quattro singoli, suonato in 47 venue diversi, e perso un basso a Bologna che ancora non abbiamo trovato.</p>
+    <p>Suoniamo indie rock con la testa nei 2000 e i piedi a Trastevere. Se ci becchi dal vivo, urla forte.</p>
+    <div class="flex gap-2">
+      <a href="Riferimenti.html" class="btn btn--accent">Booking <span class="arrow">→</span></a>
+      <a href="Dicono di noi.html" class="btn btn--outline">Press kit <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- LINEUP RIBBON -->
+<div class="lineup" aria-hidden="true">
+  <div class="lineup__inner">
+    <span>Roma</span><span class="star">★</span>
+    <span>Milano</span><span class="star">★</span>
+    <span>Bologna</span><span class="star">★</span>
+    <span>Napoli</span><span class="star">★</span>
+    <span>Firenze</span><span class="star">★</span>
+    <span>Torino</span><span class="star">★</span>
+    <span>Bari</span><span class="star">★</span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer__brand">giovedì<small>Indie rock — Roma — dal 2022</small></div>
+  <div>
+    <h4>Sito</h4>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Tour.html">Tour</a></li>
+      <li><a href="Merch.html">Merch</a></li>
+      <li><a href="Dicono di noi.html">Dicono di noi</a></li>
+      <li><a href="Riferimenti.html">Riferimenti</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Ascolta</h4>
+    <ul>
+      <li><a href="#">Spotify</a></li>
+      <li><a href="#">Apple Music</a></li>
+      <li><a href="#">YouTube</a></li>
+      <li><a href="#">Bandcamp</a></li>
+      <li><a href="#">SoundCloud</a></li>
+    </ul>
+  </div>
+  <div>
+    <h4>Contatti</h4>
+    <ul>
+      <li><a href="#">@giovedi.band</a></li>
+      <li><a href="#">@giovedi</a> tiktok</li>
+      <li><a href="#">booking@giovedi.band</a></li>
+      <li><a href="#">press@giovedi.band</a></li>
+    </ul>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 giovedì — tutti i diritti riservati</span>
+    <span>Sito di mercoledì, online di giovedì.</span>
+  </div>
+</footer>
+
+<script src="interactions.js"></script>
+
+<!-- TWEAKS -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="home-tweaks.jsx"></script>
+
+<script>
+  // (interactions handled in interactions.js)
+</script>
 
 </body>
 </html>
